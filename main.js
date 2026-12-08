@@ -65,14 +65,47 @@ setTimeout(reveal, 2000);
 document.fonts?.ready.then(fitName);
 fitName();
 
-// the portrait drifts a few pixels with the cursor
+// portrait follows the cursor: drift, tilt and a counter-moving name + glow
 if (cut && !reduced) {
-  let tx = 0, cx = 0;
-  addEventListener("pointermove", (e) => { tx = e.clientX / innerWidth - 0.5; });
+  const nm = $("[data-name]"), glow = $(".ah-glow");
+  let tx = 0, ty = 0, cx = 0, cy = 0;
+  addEventListener("pointermove", (e) => {
+    tx = e.clientX / innerWidth - 0.5;
+    ty = e.clientY / innerHeight - 0.5;
+  });
+  document.addEventListener("pointerleave", () => { tx = ty = 0; });
   (function loop() {
-    cx += (tx - cx) * 0.06;
-    if (desktop() && cut.isConnected) cut.style.transform = `translateX(${cx * 10}px)`;
+    cx += (tx - cx) * 0.07;
+    cy += (ty - cy) * 0.07;
+    if (desktop() && cut.isConnected) {
+      cut.style.transform = `translate3d(${cx * 26}px,${cy * 10}px,0) rotate(${cx * 1.4}deg)`;
+      if (nm) nm.style.transform = `translate3d(${cx * -14}px,${cy * -6}px,0)`;
+      if (glow) glow.style.translate = `${cx * 60}px ${cy * 40}px`;
+    }
     requestAnimationFrame(loop);
+  })();
+}
+
+/* ---------- custom cursor (mouse only) ---------- */
+if (matchMedia("(hover:hover) and (pointer:fine)").matches && !reduced) {
+  const dot = document.createElement("i"), ring = document.createElement("i");
+  dot.className = "cur-dot"; ring.className = "cur-ring";
+  document.body.append(ring, dot);
+  document.documentElement.classList.add("has-cursor");
+  let mx = -100, my = -100, rx = -100, ry = -100;
+  addEventListener("pointermove", (e) => {
+    mx = e.clientX; my = e.clientY;
+    dot.style.transform = `translate3d(${mx}px,${my}px,0)`;
+    ring.classList.toggle("on-link", !!e.target.closest?.("a,button,summary,[data-hover],.ix .row"));
+    ring.classList.add("show"); dot.classList.add("show");
+  }, { passive: true });
+  document.addEventListener("pointerleave", () => { ring.classList.remove("show"); dot.classList.remove("show"); });
+  addEventListener("pointerdown", () => ring.classList.add("down"));
+  addEventListener("pointerup", () => ring.classList.remove("down"));
+  (function follow() {
+    rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
+    ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
+    requestAnimationFrame(follow);
   })();
 }
 

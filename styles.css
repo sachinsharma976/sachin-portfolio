@@ -593,3 +593,13 @@ html:not(.js) .ahw .ah-sub{opacity:1}
 
 .ft-credit{color:#ffffffbf;text-decoration:underline;text-underline-offset:3px;transition:color .3s var(--ease)}
 .ft-credit:hover{color:#fff}
+
+/* custom cursor */
+.cur-dot,.cur-ring{position:fixed;top:0;left:0;z-index:9999;pointer-events:none;opacity:0;transition:opacity .25s}
+.cur-dot.show,.cur-ring.show{opacity:1}
+.cur-dot::before,.cur-ring::before{content:"";position:absolute;border-radius:50%;translate:-50% -50%}
+.cur-dot::before{width:8px;height:8px;background:var(--acc)}
+.cur-ring::before{width:36px;height:36px;border:1.5px solid var(--acc);transition:width .3s var(--ease),height .3s var(--ease),background .3s,border-color .3s}
+.cur-ring.on-link::before{width:64px;height:64px;background:#ff4d1f26}
+.cur-ring.down::before{width:26px;height:26px}
+@media (hover:hover) and (pointer:fine){html.has-cursor,html.has-cursor *{cursor:none!important}}
