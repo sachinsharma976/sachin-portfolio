@@ -46,12 +46,6 @@ Open `index.html` in a browser, or serve the folder:
 npx serve .
 ```
 
-## Deploy
-
-The repo is deployable as-is on Netlify, Vercel or GitHub Pages. No build command is needed and the publish directory is the repo root.
-
-Before going live, replace `YOUR-DOMAIN.com` in `index.html`, `robots.txt` and `sitemap.xml` with the real domain.
-
 ## Connect
 
 - LinkedIn: [sachinsharma976](https://www.linkedin.com/in/sachinsharma976/)
