@@ -1,0 +1,21 @@
+{
+ "name": "Sachin Sharma",
+ "short_name": "Sachin",
+ "description": "Portfolio of Sachin Sharma, senior full stack developer.",
+ "start_url": "/",
+ "display": "browser",
+ "background_color": "#f4f2ee",
+ "theme_color": "#0e0e0e",
+ "icons": [
+  {
+   "src": "apple-touch-icon.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "favicon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ]
+}
