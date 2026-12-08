@@ -590,3 +590,6 @@ html:not(.js) .ahw .ah-sub{opacity:1}
 
 /* decorative letters are drawn by CSS so they are not read out or copied as page text */
 [data-l]:before{content:attr(data-l)}
+
+.ft-credit{color:#ffffffbf;text-decoration:underline;text-underline-offset:3px;transition:color .3s var(--ease)}
+.ft-credit:hover{color:#fff}

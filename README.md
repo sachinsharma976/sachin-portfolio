@@ -53,4 +53,4 @@ npx serve .
 
 ## Credits
 
-Layout and motion are inspired by [ashishtewari.in](https://ashishtewari.in/). All copy, project content and the portrait are my own.
+The visual design (layout, type and motion) is inspired by [Ashish Tewari's portfolio](https://ashishtewari.in/), credited in the site footer. The copy, project content and portrait are my own.
