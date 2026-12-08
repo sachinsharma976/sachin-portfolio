@@ -1,9 +1,9 @@
 # Sachin Sharma
 
-> Senior full stack developer based in Gurgaon, India, with 5+ years of experience building React, Next.js and Node.js products and AI-powered features (LLMs, RAG, real-time voice agents).
+> Senior full stack engineer based in Gurgaon, India, with 5+ years of experience building React, Next.js and Node.js products and AI-powered features (LLMs, RAG, real-time voice agents).
 
 ## About
-- Current role: Full Stack Developer at Ken Research (Jul 2025 to present), technical lead for AI report generators (40,000+ title-only reports and ~10,000 on-demand reports), the "Ken Closer" AI voice agent, and a zero-downtime CI/CD pipeline that cut AWS costs by 30-40%.
+- Current role: Senior Full Stack Engineer at Ken Research (Jul 2025 to present), technical lead for AI report generators (40,000+ title-only reports and ~10,000 on-demand reports), the "Ken Closer" AI voice agent, and a zero-downtime CI/CD pipeline that cut AWS costs by 30-40%.
 - Previous: Full Stack Developer at MAI Labs (Oct 2022 to Mar 2025), led a micro-frontend architecture across 4 teams and 7-8 products. Software Engineer at Kellton Tech Solutions (Mar 2021 to Sep 2022).
 - Education: B.Tech, Electronics and Communication Engineering, Shivalik College of Engineering, Dehradun.
 - Stack: React.js, Next.js, Node.js, Express, TypeScript, MongoDB, Redux, Tailwind CSS, AWS (CloudFront, S3, EC2), GitHub Actions, Nginx, web3.js and ethers.js.

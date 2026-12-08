@@ -1,6 +1,6 @@
 # Sachin Sharma, Portfolio
 
-Personal portfolio of **Sachin Sharma**, a senior full stack developer in Gurgaon, India with 5+ years of experience in React, Next.js, Node.js and AI-powered product features (LLMs, RAG, voice agents).
+Personal portfolio of **Sachin Sharma**, a senior full stack engineer in Gurgaon, India with 5+ years of experience in React, Next.js, Node.js and AI-powered product features (LLMs, RAG, voice agents).
 
 ![Hero section of the portfolio](docs/hero.jpg)
 
