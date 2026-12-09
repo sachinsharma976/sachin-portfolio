@@ -8,7 +8,7 @@
 <meta name="author" content="Sachin Sharma">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <link rel="canonical" href="https://dev-sachin-portfolio.netlify.app/">
-<meta name="theme-color" content="#0e0e0e">
+<meta name="theme-color" content="#14452f">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
@@ -30,7 +30,7 @@
 <link rel="preload" as="image" href="portrait.webp" type="image/webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&family=Spline+Sans+Mono:wght@400..600&family=Big+Shoulders+Display:wght@800&family=Mona+Sans:wdth,wght@75..125,300..800&family=Martian+Mono:wght@300..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
@@ -187,319 +187,258 @@
 }
 </script>
 </head>
-<body class="ah-home">
-<a class="sr" href="#main">Skip to content</a>
+<body>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- Header: hidden over the hero, slides in once you scroll past it -->
-<header class="hd" id="hd">
-  <div class="wrap hd-in">
-    <span class="logo-slot" aria-hidden="true"></span>
-    <div class="hd-meta">
-      <span class="small"><span class="live"></span><b>Open to new opportunities</b><br><a href="mailto:sachinshoff@gmail.com">sachinshoff@gmail.com</a></span>
-      <span class="small"><b>Senior full stack engineer</b><br>Gurgaon, India</span>
-    </div>
-    <nav class="nav" aria-label="Main">
-      <a href="#works">Work</a><a href="#services">Skills</a><a href="#about">About</a><a href="#resume">Experience</a><a href="#contact">Contact</a>
-    </nav>
-    <a class="btn acc sm" href="#contact"><span>Get in touch</span><span class="ic"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg></span></a>
-    <button class="burger" type="button" aria-expanded="false" aria-controls="mnav"><span>Menu</span><i></i></button>
-  </div>
-</header>
-<div class="logo-bar" id="logo-bar"><div class="wrap"><a class="logo" href="#top" aria-label="Sachin, home">Sachin Sharma</a></div></div>
-
-<div class="mnav" id="mnav" aria-hidden="true">
-  <nav class="mn-list" aria-label="Menu">
-    <a class="mn-l" style="--i:0" href="#works"><span class="mn-t"><span>Work</span></span><sup class="tn">7</sup></a>
-    <a class="mn-l" style="--i:1" href="#services"><span class="mn-t"><span>Skills</span></span><sup class="tn">5</sup></a>
-    <a class="mn-l" style="--i:2" href="#about"><span class="mn-t"><span>About</span></span></a>
-    <a class="mn-l" style="--i:3" href="#resume"><span class="mn-t"><span>Experience</span></span></a>
-    <a class="mn-l" style="--i:4" href="#contact"><span class="mn-t"><span>Contact</span></span></a>
+<!-- Explorer rail (desktop) / top bar (mobile) -->
+<aside class="side" id="side">
+  <a class="brand" href="#top" aria-label="Sachin Sharma, home"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-tx"><b>Sachin Sharma</b><small>~/portfolio</small></span></a>
+  <button class="side-toggle" type="button" aria-expanded="false" aria-controls="tree"><span>Files</span><i aria-hidden="true"></i></button>
+  <nav class="tree" id="tree" aria-label="Sections">
+    <p class="tree-h">Explorer</p>
+    <a href="#top" data-nav="top"><i class="fi md"></i>intro.md</a>
+    <a href="#about" data-nav="about"><i class="fi md"></i>about.md</a>
+    <a href="#work" data-nav="work"><i class="fi dir"></i>work/</a>
+    <a href="#skills" data-nav="skills"><i class="fi ts"></i>skills.ts</a>
+    <a href="#process" data-nav="process"><i class="fi log"></i>process.log</a>
+    <a href="#experience" data-nav="experience"><i class="fi log"></i>experience.log</a>
+    <a href="#faq" data-nav="faq"><i class="fi md"></i>faq.md</a>
+    <a href="#contact" data-nav="contact"><i class="fi sh"></i>contact.sh</a>
   </nav>
-  <div class="mn-foot">
-    <a class="btn acc" href="mailto:sachinshoff@gmail.com"><span>Email me</span><span class="ic"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg></span></a>
-    <div class="mn-meta">
-      <div><span class="mono">Where</span><p>Gurgaon, Haryana<br>India</p></div>
-      <div><span class="mono">Say hello</span><p><a href="mailto:sachinshoff@gmail.com">sachinshoff@gmail.com</a></p></div>
-      <div><span class="mono">Message</span><p><a href="https://wa.me/917017284451?text=Hi%20Sachin%2C%20I%20found%20your%20portfolio." target="_blank" rel="noopener">WhatsApp</a></p></div>
-      <div><span class="mono">Connect</span><p><a href="https://www.linkedin.com/in/sachinsharma976/" target="_blank" rel="me noopener">LinkedIn</a></p></div>
+  <div class="side-foot">
+    <div class="side-links">
+      <a href="https://www.linkedin.com/in/sachinsharma976/" target="_blank" rel="me noopener">LinkedIn</a>
+      <a href="https://github.com/sachinsharma976" target="_blank" rel="me noopener">GitHub</a>
+      <a href="https://wa.me/917017284451?text=Hi%20Sachin%2C%20I%20found%20your%20portfolio." target="_blank" rel="noopener">WhatsApp</a>
     </div>
-    <p class="mn-bk"><span class="live"></span>Open to new opportunities</p>
+    <button class="kbd-btn" type="button" data-open-pal><span>Jump to…</span><kbd>Ctrl&nbsp;K</kbd></button>
   </div>
-</div>
+</aside>
 
-<main id="main" tabindex="-1">
+<main id="main" class="stage" tabindex="-1">
 
-  <!-- HERO -->
-  <div class="ahw" data-ahw>
-    <section class="ah-hero" id="top" data-hero aria-label="Introduction">
-      <div class="ah-stagebox" data-box>
-        <div class="ah-glow"></div>
-        <div class="ah-haze"></div>
-        <div class="ah-clip" style="z-index:2">
-          <h1 class="sr">Sachin Sharma, senior full stack engineer in Gurgaon, India</h1>
-          <div class="ah-name" data-name aria-hidden="true"><span data-l="S"></span><span data-l="a"></span><span data-l="c"></span><span data-l="h"></span><span data-l="i"></span><span data-l="n"></span></div>
-          <span class="ah-tag" data-tag-o aria-hidden="true"></span>
-          <span class="ah-tag" data-tag-c aria-hidden="true"></span>
+  <!-- INTRO -->
+  <section class="intro" id="top" aria-label="Introduction">
+    <div class="win term" data-reveal-lines>
+      <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-t">sachin@gurgaon: ~</span><span class="win-s"><span class="live"></span>online</span></div>
+      <div class="term-body">
+        <p class="cmd" data-type>whoami</p>
+        <h1 class="out name">Sachin Sharma</h1>
+        <p class="cmd" data-type>cat role.txt</p>
+        <p class="out role">Senior full stack engineer <span class="sep">/</span> Gurgaon, India</p>
+        <p class="cmd" data-type>cat intro.md</p>
+        <p class="out lead">I'm Sachin, a full stack engineer shipping <mark>AI-powered products</mark> from first commit to production. I work across React, Next.js, Node.js and AI.</p>
+        <p class="cmd" data-type>ls stack/</p>
+        <ul class="out chips"><li>react</li><li>next.js</li><li>node.js</li><li>llm + rag</li><li>voice agents</li><li>ci/cd</li></ul>
+        <div class="out actions">
+          <a class="btn solid" href="#work">View my work <span aria-hidden="true">→</span></a>
+          <a class="btn" href="Sachin_Sharma_CV.pdf" download="Sachin-Sharma-CV.pdf">Download CV</a>
+          <a class="btn ghost" href="#contact">Get in touch</a>
         </div>
-        <img class="ah-cut" data-cut src="portrait.webp" width="1536" height="1024" fetchpriority="high" decoding="async" alt="Illustrated portrait of Sachin Sharma, senior full stack engineer, wearing sunglasses and a black jacket" onerror="this.remove()">
-        <a class="ah-logo" href="#top"><span class="ah-logo-av" aria-hidden="true" data-l="S"></span>Sachin Sharma</a>
-        <button class="ah-menu" type="button" aria-label="Open menu" data-ah-burger><i></i><i></i></button>
-        <div class="ah-lede ah-fade" style="transition-delay:.6s">
-          <p class="ah-role"><i></i>Senior full stack engineer</p>
-          <div class="ah-actions">
-            <a class="ah-cta" href="#works">View my work <span class="ah-arw"><svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg><svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg></span></a>
-            <a class="ah-link" href="#contact">Get in touch</a>
-          </div>
-          <div class="ah-proof">
-            <div class="ah-faces" aria-hidden="true"><span data-l="Rx"></span><span data-l="Nx"></span><span data-l="Nd"></span><span data-l="AI"></span></div>
-            <p>5+ years shipping React, Next.js,<br>Node.js and AI products to production</p>
-          </div>
-        </div>
-      </div>
-      <aside class="ah-panel" data-panel>
-        <div class="ah-pbody">
-          <p class="ah-intro">I'm <em>Sachin</em>, a full stack engineer shipping <em>AI-powered products</em> from first commit to production.</p>
-          <p class="ah-sub">Senior full stack engineer working across React, Next.js, Node.js and AI.</p>
-          <ul class="ah-traits"><li>React, Next.js &amp; Node.js</li><li>LLMs, RAG &amp; voice agents</li><li>CI/CD &amp; cloud cost</li></ul>
-          <div class="ah-clients">
-            <p>Résumé</p>
-            <div class="ah-cv-card">
-              <div class="ah-cv-tx"><b>Sachin Sharma</b><span>Senior full stack engineer, Ken Research</span></div>
-              <a class="ah-cv-btn" href="Sachin_Sharma_CV.pdf" download="Sachin-Sharma-CV.pdf">Download CV <span class="ah-arw"><svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg><svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg></span></a>
-            </div>
-            <a class="ah-cv-view" href="Sachin_Sharma_CV.pdf" target="_blank" rel="noopener">View PDF</a>
-          </div>
-          <div class="ah-pfoot"><div class="ah-social"><a href="https://wa.me/917017284451?text=Hi%20Sachin%2C%20I%20found%20your%20portfolio." target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a><a href="https://www.linkedin.com/in/sachinsharma976/" target="_blank" rel="me noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></div><div class="ah-avail"><p class="ah-label"><i></i>Open to opportunities</p><p class="ah-when">Full-time · Gurgaon / remote</p></div></div>
-        </div>
-      </aside>
-      <nav class="ah-pnav" aria-label="Main"><a href="#works">Work</a><a href="#about">About</a><a href="#services">Skills</a><a href="#contact">Contact</a></nav>
-    </section>
-  </div>
-
-  <!-- INTRODUCTION + PLATFORMS -->
-  <section class="intro" aria-labelledby="intro-h">
-    <div class="wrap">
-      <h2 class="stmt" id="intro-h"><span class="ln"><span>I turn product ideas into fast, reliable </span></span> <span class="ln"><span>software <span class="dim2">that your team can</span></span></span> <span class="ln"><span class="dim2">keep building on.</span></span></h2>
-      <div class="plats rv" aria-label="Areas I build in">
-        <a href="#works">AI features<span>3<i> projects</i></span></a>
-        <a href="#works">Web3<span>3<i> projects</i></span></a>
-        <a href="#works">NPM packages<span>2<i> published</i></span></a>
-        <a href="#services">Micro-frontends<span>7–8<i> products</i></span></a>
-        <a href="#services">CI/CD<span>1<i> pipeline</i></span></a>
-      </div>
-      <div class="cols">
-        <div class="rv"><h3>What I do</h3><p>Scalable web applications with React.js, Next.js and Node.js, from multi-team frontend architecture to REST APIs and the infrastructure under them.</p></div>
-        <div class="rv"><h3>What I'm known for</h3><p>AI-powered product features (LLM integration, RAG, real-time voice agents), CI/CD, Core Web Vitals and technical SEO.</p></div>
-        <div class="rv"><h3>What you can expect</h3><p>An engineer who owns architecture, performance and infrastructure decisions, and cuts cloud spend by 30–40% along the way. <a class="tl" href="#about">About me</a></p></div>
+        <p class="cmd live-cmd"><span class="caret" aria-hidden="true"></span></p>
       </div>
     </div>
-  </section>
 
-  <!-- WORKS: large project cards that pin and stack -->
-  <section class="works" id="works" aria-labelledby="works-h">
-    <div class="wrap">
-      <div class="shead">
-        <h2 class="h2" id="works-h"><span class="ln"><span>Selected work<sup>(7)</sup></span></span></h2>
-        <div class="r rv"><p>AI products, Web3 platforms and shared tooling, shipped across Ken Research and MAI Labs.</p><a class="tl" href="#resume">See the experience</a></div>
+    <figure class="win photo" data-tilt>
+      <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-t">avatar.webp</span></div>
+      <div class="photo-stage">
+        <span class="blob" data-depth="-14" aria-hidden="true"></span>
+        <span class="grid-bg" data-depth="-6" aria-hidden="true"></span>
+        <img data-depth="10" src="portrait.webp" width="1536" height="1024" fetchpriority="high" decoding="async" alt="Illustrated portrait of Sachin Sharma, senior full stack engineer, wearing sunglasses and a black jacket" onerror="this.remove()">
+        <span class="tag t1" data-depth="22" aria-hidden="true">&lt;React /&gt;</span>
+        <span class="tag t2" data-depth="30" aria-hidden="true">async/await</span>
+        <span class="tag t3" data-depth="18" aria-hidden="true">git push</span>
       </div>
-      <div class="wks">
+      <figcaption><span class="live"></span>Open to new opportunities <em>Full-time · Gurgaon / remote</em></figcaption>
+    </figure>
 
-        <article class="wkc"><div class="wkc-in"><div class="wkc-tx">
-          <div class="wkc-top mono tn"><span>01 / 07</span><span>Ken Research</span></div>
-          <div><h3>Ken Closer</h3><p class="mono wkc-sec">AI voice agent for first-touch customer calls</p><p class="wkc-desc">An AI voice agent that conducts first-touch customer calls on Zoom, with context retrieved from a vector database of report content. I built the ElevenLabs voice and Zoom call integrations myself.</p>
-            <ul class="wkc-tags"><li>ElevenLabs</li><li>Zoom API</li><li>RAG</li><li>Vector DB</li></ul></div>
-          <div class="wkc-bot"><div class="wkc-res"><b class="tn">2</b><span class="mono">integrations built by me: ElevenLabs voice and Zoom</span></div>
-            <a class="btn sm" href="#resume"><span>See the role</span><span class="ic"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg></span></a></div>
-        </div><a class="wkc-img" href="#resume" tabindex="-1" aria-hidden="true"><span class="art art-1"><b>Ken<br>Closer</b><i>AI · Voice</i></span></a><span class="wkc-dim" aria-hidden="true"></span></div></article>
-
-        <article class="wkc"><div class="wkc-in"><div class="wkc-tx">
-          <div class="wkc-top mono tn"><span>02 / 07</span><span>Ken Research</span></div>
-          <div><h3>AI Report Engine</h3><p class="mono wkc-sec">On-demand AI market reports</p><p class="wkc-desc">Two AI report generators. The title-only pipeline writes a complete market report (about 20 minutes) from just a title. The on-demand one produces a table of contents in under 3 minutes, then the full report once a page reaches 5 visits (about 10,000 reports so far).</p>
-            <ul class="wkc-tags"><li>LLM</li><li>Next.js</li><li>ISR</li><li>Node.js</li></ul></div>
-          <div class="wkc-bot"><div class="wkc-res"><b class="tn">40,000+</b><span class="mono">reports from the title-only pipeline to date</span></div>
-            <a class="btn sm" href="#resume"><span>See the role</span><span class="ic"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg></span></a></div>
-        </div><a class="wkc-img" href="#resume" tabindex="-1" aria-hidden="true"><span class="art art-2"><b>40k+</b><i>Reports</i></span></a><span class="wkc-dim" aria-hidden="true"></span></div></article>
-
-        <article class="wkc"><div class="wkc-in"><div class="wkc-tx">
-          <div class="wkc-top mono tn"><span>03 / 07</span><span>MAI Labs</span></div>
-          <div><h3>Kalp Studio</h3><p class="mono wkc-sec">Micro-frontend platform for smart contracts</p><p class="wkc-desc">Micro-frontend platform for deploying smart contracts via self-custodial, custodial and MPC wallets on EVM and private blockchains. I led it from inception and built its shared UI library and CLI boilerplate generator as internal NPM packages.</p>
-            <ul class="wkc-tags"><li>React.js</li><li>Redux</li><li>ethers.js</li><li>Micro-frontend</li></ul></div>
-          <div class="wkc-bot"><div class="wkc-res"><b class="tn">7–8</b><span class="mono">products on one architecture</span></div>
-            <a class="btn sm" href="#resume"><span>See the role</span><span class="ic"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg></span></a></div>
-        </div><a class="wkc-img" href="#resume" tabindex="-1" aria-hidden="true"><span class="art art-3"><b>Kalp</b><i>Web3 · EVM</i></span></a><span class="wkc-dim" aria-hidden="true"></span></div></article>
-
-        <article class="wkc"><div class="wkc-in"><div class="wkc-tx">
-          <div class="wkc-top mono tn"><span>04 / 07</span><span>MAI Labs</span></div>
-          <div><h3>NiftiQ</h3><p class="mono wkc-sec">Blockchain NFT marketplace</p><p class="wkc-desc">A blockchain-based NFT marketplace for buying, selling and trading digital collectibles.</p>
-            <ul class="wkc-tags"><li>Next.js</li><li>Redux</li><li>ethers.js</li><li>ERC-1155</li></ul></div>
-          <div class="wkc-bot"><div class="wkc-res"><b class="tn">NFT</b><span class="mono">marketplace: buy, sell and trade collectibles</span></div>
-            <a class="btn sm" href="#resume"><span>See the role</span><span class="ic"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg></span></a></div>
-        </div><a class="wkc-img" href="#resume" tabindex="-1" aria-hidden="true"><span class="art art-4"><b>Nifti<br>Q</b><i>NFT · Marketplace</i></span></a><span class="wkc-dim" aria-hidden="true"></span></div></article>
-
-        <article class="wkc"><div class="wkc-in"><div class="wkc-tx">
-          <div class="wkc-top mono tn"><span>05 / 07</span><span>MAI Labs</span></div>
-          <div><h3>MyIpr</h3><p class="mono wkc-sec">Intellectual property rights platform</p><p class="wkc-desc">A platform for securing intellectual property rights, with KYC and multiple payment gateways.</p>
-            <ul class="wkc-tags"><li>React.js</li><li>Next.js</li><li>web3.js</li><li>ERC-20</li><li>ERC-721</li></ul></div>
-          <div class="wkc-bot"><div class="wkc-res"><b class="tn">3</b><span class="mono">payment gateways integrated</span></div>
-            <a class="btn sm" href="#resume"><span>See the role</span><span class="ic"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg></span></a></div>
-        </div><a class="wkc-img" href="#resume" tabindex="-1" aria-hidden="true"><span class="art art-5"><b>MyIpr</b><i>KYC · Payments</i></span></a><span class="wkc-dim" aria-hidden="true"></span></div></article>
-
-        <article class="wkc"><div class="wkc-in"><div class="wkc-tx">
-          <div class="wkc-top mono tn"><span>06 / 07</span><span>MAI Labs</span></div>
-          <div><h3>Payment / Wallet SDK</h3><p class="mono wkc-sec">Internal NPM package</p><p class="wkc-desc">An NPM package unifying multiple payment aggregator and KYC vendors (Sumsub, Authbridge, Razorpay, Stripe, CCAvenue) behind a single interface.</p>
-            <ul class="wkc-tags"><li>NPM</li><li>Sumsub</li><li>Razorpay</li><li>Stripe</li></ul></div>
-          <div class="wkc-bot"><div class="wkc-res"><b class="tn">5</b><span class="mono">KYC and payment vendors behind one interface</span></div>
-            <a class="btn sm" href="#resume"><span>See the role</span><span class="ic"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg></span></a></div>
-        </div><a class="wkc-img" href="#resume" tabindex="-1" aria-hidden="true"><span class="art art-6"><b>SDK</b><i>NPM · Payments</i></span></a><span class="wkc-dim" aria-hidden="true"></span></div></article>
-
-        <article class="wkc"><div class="wkc-in"><div class="wkc-tx">
-          <div class="wkc-top mono tn"><span>07 / 07</span><span>Project</span></div>
-          <div><h3>Sach Foundation</h3><p class="mono wkc-sec">AI Q&amp;A with a CMS</p><p class="wkc-desc">An AI-based Q&amp;A model with a content management system, built with React.js, Next.js and REST APIs.</p>
-            <ul class="wkc-tags"><li>React.js</li><li>Next.js</li><li>REST APIs</li><li>AI</li></ul></div>
-          <div class="wkc-bot"><div class="wkc-res"><b class="tn">Q&amp;A</b><span class="mono">AI model and CMS in one project</span></div>
-            <a class="btn sm" href="#contact"><span>Talk to me</span><span class="ic"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg></span></a></div>
-        </div><a class="wkc-img" href="#contact" tabindex="-1" aria-hidden="true"><span class="art art-7"><b>Sach<br>Found.</b><i>AI · CMS</i></span></a><span class="wkc-dim" aria-hidden="true"></span></div></article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- SERVICES: an index; the docked panel follows the hovered row -->
-  <section class="svc" id="services" aria-labelledby="svc-h">
-    <div class="wrap">
-      <div class="shead">
-        <h2 class="h2" id="svc-h"><span class="ln"><span>What I bring to a team</span></span></h2>
-        <div class="r rv"><p>One engineer from architecture to deployment: build, ship and run.</p><a class="tl" href="#contact">Work with me</a></div>
-      </div>
-      <div class="ix-wrap">
-        <div class="ix" data-ix>
-          <span class="ix-hl" aria-hidden="true"></span>
-          <a class="ix-r" href="#contact"><span class="k tn">01</span><h3>Full-stack web apps</h3><p>Scalable production applications with React.js, Next.js, Node.js, Express and MongoDB.</p></a>
-          <a class="ix-r" href="#contact"><span class="k tn">02</span><h3>AI product features</h3><p>LLM integration, RAG over vector databases, and real-time voice agents with ElevenLabs and Zoom.</p></a>
-          <a class="ix-r" href="#contact"><span class="k tn">03</span><h3>Micro-frontends</h3><p>Multi-team architecture and reusable tooling, from inception to independent deployments.</p></a>
-          <a class="ix-r" href="#contact"><span class="k tn">04</span><h3>Performance &amp; SEO</h3><p>Core Web Vitals (INP, LCP), ISR, canonical and indexing fixes, and AI-crawler visibility.</p></a>
-          <a class="ix-r" href="#contact"><span class="k tn">05</span><h3>CI/CD &amp; cloud cost</h3><p>GitHub Actions pipelines with zero-downtime rollbacks, and CloudFront + S3 caching that cut AWS spend.</p></a>
-        </div>
-        <div class="dock" aria-hidden="true">
-          <span class="pnl on p1"><b>&lt;/&gt;</b></span>
-          <span class="pnl p2"><b>AI</b></span>
-          <span class="pnl p3"><b>MFE</b></span>
-          <span class="pnl p4"><b>LCP</b></span>
-          <span class="pnl p5"><b>CI</b></span>
-          <span class="mono" data-dock-n>01 / 05</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROCESS: 2x2 checkerboard -->
-  <section class="proc" aria-labelledby="ap-h">
-    <div class="wrap">
-      <div class="shead">
-        <h2 class="h2" id="ap-h"><span class="ln"><span>How I work, start to finish</span></span></h2>
-        <div class="r rv"><p>Agile and Scrum delivery, with the checks in the pipeline rather than in a document.</p></div>
-      </div>
-      <div class="bento2">
-        <article class="b2 b2-ph b2-1 g-orange"><span class="mono tn b2-m">01 <span>Scope</span></span><div><h3>Understand</h3><p>Work directly with technical and non-technical stakeholders to scope requirements.</p></div></article>
-        <article class="b2 b2-tx b2-2"><span class="mono tn b2-m">02 <span>Design</span></span><div><h3>Architect</h3><p>Choose the architecture, APIs and data model before writing the first feature.</p></div></article>
-        <article class="b2 b2-tx b2-3"><span class="mono tn b2-m">03 <span>Build</span></span><div><h3>Ship</h3><p>Linting, build checks and automated testing in the pipeline, with zero-downtime rollbacks.</p></div></article>
-        <article class="b2 b2-ph b2-4 g-ink"><span class="mono tn b2-m">04 <span>Run</span></span><div><h3>Optimise</h3><p>Monitor performance, SEO and infrastructure cost, and keep improving after launch.</p></div></article>
-      </div>
-    </div>
+    <dl class="facts" aria-label="Highlights">
+      <div><dt>experience</dt><dd><b>5+</b> years</dd></div>
+      <div><dt>ai_reports</dt><dd><b>40,000+</b> generated</dd></div>
+      <div><dt>micro_frontends</dt><dd><b>7–8</b> products</dd></div>
+      <div><dt>aws_cost</dt><dd><b>30–40%</b> lower</dd></div>
+    </dl>
   </section>
 
   <!-- ABOUT -->
-  <section class="me" id="about" aria-labelledby="me-h">
-    <div class="wrap me-in">
-      <figure class="me-ph rv"><img src="portrait.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Sachin Sharma, full stack developer based in Gurgaon, India" onerror="this.remove()"></figure>
-      <div class="me-tx">
-        <h2 class="h2" id="me-h"><span class="ln"><span>Sachin here.</span></span> <span class="ln"><span class="dim2">I'd rather own a feature</span></span> <span class="ln"><span class="dim2">from first idea to production</span></span> <span class="ln"><span class="dim2">than hand it off.</span></span></h2>
-        <p class="lead rv">Senior full-stack engineer with 5+ years in information technology and services, and a B.Tech in Electronics and Communication Engineering. I act as the technical lead on the platforms I work on: architecture, performance and infrastructure.</p>
+  <section class="sec" id="about" aria-labelledby="about-h">
+    <header class="sec-h"><span class="ln-no">01</span><h2 id="about-h">About</h2><span class="file">about.md</span></header>
+    <div class="about">
+      <div class="md">
+        <p class="md-h"># Sachin here.</p>
+        <p class="big">I'd rather own a feature from first idea to production than hand it off.</p>
+        <p>Senior full-stack engineer with 5+ years in information technology and services, and a B.Tech in Electronics and Communication Engineering. I act as the technical lead on the platforms I work on: architecture, performance and infrastructure.</p>
+        <ul class="md-list">
+          <li><b>What I do:</b> scalable web applications with React.js, Next.js and Node.js, from multi-team frontend architecture to REST APIs and the infrastructure under them.</li>
+          <li><b>Known for:</b> AI-powered product features (LLM integration, RAG, real-time voice agents), CI/CD, Core Web Vitals and technical SEO.</li>
+          <li><b>You can expect:</b> an engineer who owns architecture, performance and infrastructure decisions, and cuts cloud spend by 30–40% along the way.</li>
+        </ul>
+      </div>
+      <figure class="about-ph"><img src="portrait.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Sachin Sharma, full stack developer based in Gurgaon, India" onerror="this.remove()"></figure>
+    </div>
+  </section>
+
+  <!-- WORK: pick a file on the left, read it on the right -->
+  <section class="sec" id="work" aria-labelledby="work-h">
+    <header class="sec-h"><span class="ln-no">02</span><h2 id="work-h">Selected work <sup>(7)</sup></h2><span class="file">work/</span></header>
+    <div class="work" data-work>
+      <div class="work-list" role="tablist" aria-label="Projects" aria-orientation="vertical">
+        <button role="tab" id="t0" aria-controls="p0" aria-selected="true" type="button"><span class="n">01</span>ken-closer.md<small>Ken Research</small></button>
+        <button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1" type="button"><span class="n">02</span>ai-report-engine.md<small>Ken Research</small></button>
+        <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1" type="button"><span class="n">03</span>kalp-studio.md<small>MAI Labs</small></button>
+        <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1" type="button"><span class="n">04</span>niftiq.md<small>MAI Labs</small></button>
+        <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1" type="button"><span class="n">05</span>myipr.md<small>MAI Labs</small></button>
+        <button role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1" type="button"><span class="n">06</span>payment-wallet-sdk.md<small>MAI Labs</small></button>
+        <button role="tab" id="t6" aria-controls="p6" aria-selected="false" tabindex="-1" type="button"><span class="n">07</span>sach-foundation.md<small>Project</small></button>
+      </div>
+      <div class="work-view">
+        <article class="proj" role="tabpanel" id="p0" aria-labelledby="t0" tabindex="0">
+          <p class="meta">Ken Research</p><h3>Ken Closer</h3><p class="sub">AI voice agent for first-touch customer calls</p>
+          <p>An AI voice agent that conducts first-touch customer calls on Zoom, with context retrieved from a vector database of report content. I built the ElevenLabs voice and Zoom call integrations myself.</p>
+          <ul class="chips"><li>ElevenLabs</li><li>Zoom API</li><li>RAG</li><li>Vector DB</li></ul>
+          <p class="res"><b>2</b><span>integrations built by me: ElevenLabs voice and Zoom</span></p>
+        </article>
+        <article class="proj" role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0" hidden>
+          <p class="meta">Ken Research</p><h3>AI Report Engine</h3><p class="sub">On-demand AI market reports</p>
+          <p>Two AI report generators. The title-only pipeline writes a complete market report (about 20 minutes) from just a title. The on-demand one produces a table of contents in under 3 minutes, then the full report once a page reaches 5 visits (about 10,000 reports so far).</p>
+          <ul class="chips"><li>LLM</li><li>Next.js</li><li>ISR</li><li>Node.js</li></ul>
+          <p class="res"><b>40,000+</b><span>reports from the title-only pipeline to date</span></p>
+        </article>
+        <article class="proj" role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden>
+          <p class="meta">MAI Labs</p><h3>Kalp Studio</h3><p class="sub">Micro-frontend platform for smart contracts</p>
+          <p>Micro-frontend platform for deploying smart contracts via self-custodial, custodial and MPC wallets on EVM and private blockchains. I led it from inception and built its shared UI library and CLI boilerplate generator as internal NPM packages.</p>
+          <ul class="chips"><li>React.js</li><li>Redux</li><li>ethers.js</li><li>Micro-frontend</li></ul>
+          <p class="res"><b>7–8</b><span>products on one architecture</span></p>
+        </article>
+        <article class="proj" role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden>
+          <p class="meta">MAI Labs</p><h3>NiftiQ</h3><p class="sub">Blockchain NFT marketplace</p>
+          <p>A blockchain-based NFT marketplace for buying, selling and trading digital collectibles.</p>
+          <ul class="chips"><li>Next.js</li><li>Redux</li><li>ethers.js</li><li>ERC-1155</li></ul>
+          <p class="res"><b>NFT</b><span>marketplace: buy, sell and trade collectibles</span></p>
+        </article>
+        <article class="proj" role="tabpanel" id="p4" aria-labelledby="t4" tabindex="0" hidden>
+          <p class="meta">MAI Labs</p><h3>MyIpr</h3><p class="sub">Intellectual property rights platform</p>
+          <p>A platform for securing intellectual property rights, with KYC and multiple payment gateways.</p>
+          <ul class="chips"><li>React.js</li><li>Next.js</li><li>web3.js</li><li>ERC-20</li><li>ERC-721</li></ul>
+          <p class="res"><b>3</b><span>payment gateways integrated</span></p>
+        </article>
+        <article class="proj" role="tabpanel" id="p5" aria-labelledby="t5" tabindex="0" hidden>
+          <p class="meta">MAI Labs</p><h3>Payment / Wallet SDK</h3><p class="sub">Internal NPM package</p>
+          <p>An NPM package unifying multiple payment aggregator and KYC vendors (Sumsub, Authbridge, Razorpay, Stripe, CCAvenue) behind a single interface.</p>
+          <ul class="chips"><li>NPM</li><li>Sumsub</li><li>Razorpay</li><li>Stripe</li></ul>
+          <p class="res"><b>5</b><span>KYC and payment vendors behind one interface</span></p>
+        </article>
+        <article class="proj" role="tabpanel" id="p6" aria-labelledby="t6" tabindex="0" hidden>
+          <p class="meta">Project</p><h3>Sach Foundation</h3><p class="sub">AI Q&amp;A with a CMS</p>
+          <p>An AI-based Q&amp;A model with a content management system, built with React.js, Next.js and REST APIs.</p>
+          <ul class="chips"><li>React.js</li><li>Next.js</li><li>REST APIs</li><li>AI</li></ul>
+          <p class="res"><b>Q&amp;A</b><span>AI model and CMS in one project</span></p>
+        </article>
+        <p class="work-hint" aria-hidden="true">Use <kbd>↑</kbd> <kbd>↓</kbd> to browse</p>
       </div>
     </div>
   </section>
 
-  <!-- RÉSUMÉ -->
-  <section class="cv" id="resume" aria-labelledby="cv-h">
-    <div class="wrap shead">
-      <h2 class="h2" id="cv-h"><span class="ln"><span>Where I've worked</span></span></h2>
-      <div class="r rv"><p>The short version: experience, education and tools.</p></div>
+  <!-- SKILLS -->
+  <section class="sec" id="skills" aria-labelledby="skills-h">
+    <header class="sec-h"><span class="ln-no">03</span><h2 id="skills-h">What I bring to a team</h2><span class="file">skills.ts</span></header>
+    <div class="win code">
+      <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-t">skills.ts</span></div>
+      <ol class="lines">
+        <li><span class="c">// One engineer from architecture to deployment: build, ship and run.</span></li>
+        <li><span class="k">export const</span> <span class="f">sachin</span> = {</li>
+        <li class="row"><span class="p">fullStackApps</span>: <span class="s">"Scalable production applications with React.js, Next.js, Node.js, Express and MongoDB."</span>,</li>
+        <li class="row"><span class="p">aiFeatures</span>: <span class="s">"LLM integration, RAG over vector databases, and real-time voice agents with ElevenLabs and Zoom."</span>,</li>
+        <li class="row"><span class="p">microFrontends</span>: <span class="s">"Multi-team architecture and reusable tooling, from inception to independent deployments."</span>,</li>
+        <li class="row"><span class="p">performanceSeo</span>: <span class="s">"Core Web Vitals (INP, LCP), ISR, canonical and indexing fixes, and AI-crawler visibility."</span>,</li>
+        <li class="row"><span class="p">ciCdAndCloudCost</span>: <span class="s">"GitHub Actions pipelines with zero-downtime rollbacks, and CloudFront + S3 caching that cut AWS spend."</span>,</li>
+        <li>};</li>
+      </ol>
     </div>
-    <div class="wrap cv-in">
-      <div class="cv-card rv">
-        <div><p class="mono">Sachin Sharma</p><p class="cv-role">Senior full stack engineer, building web products and AI features end to end.</p></div>
-        <div class="cv-act">
-          <a class="btn acc" href="Sachin_Sharma_CV.pdf" download="Sachin-Sharma-CV.pdf"><span>Download CV</span><span class="ic"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg></span></a>
-          <a class="tl" href="Sachin_Sharma_CV.pdf" target="_blank" rel="noopener">View in browser</a>
-        </div>
-        <p class="mono cv-meta">PDF · Gurgaon, India</p>
-      </div>
-      <dl class="cv-list">
-        <div class="rv"><dt class="mono">Now</dt><dd><b>Senior Full Stack Engineer, Ken Research</b><span class="mono">Jul 2025 – present</span><p>De facto technical lead: built the "Ken Closer" AI voice agent, AI report generators (40,000+ title-only reports and ~10,000 on-demand), a zero-downtime CI/CD pipeline, and cut AWS costs by ~30–40%.</p></dd></div>
-        <div class="rv"><dt class="mono">Before</dt><dd><b>Full Stack Developer, MAI Labs Pvt Ltd, Noida</b><span class="mono">Oct 2022 – Mar 2025</span><p>Led a micro-frontend architecture across 4 teams and 7–8 products, published two internal NPM packages, and built KYC and payment integrations.</p></dd></div>
-        <div class="rv"><dt class="mono">Earlier</dt><dd><b>Software Engineer, Kellton Tech Solutions, Gurugram</b><span class="mono">Mar 2021 – Sep 2022</span><p>Built React.js and Tailwind CSS features across concurrent client projects.</p></dd></div>
-        <div class="rv"><dt class="mono">Education</dt><dd><b>B.Tech, Electronics and Communication Engineering</b><span class="mono">Aug 2017 – Jun 2021</span><p>Shivalik College of Engineering, Dehradun.</p></dd></div>
-        <div class="rv"><dt class="mono">Tools</dt><dd><ul class="cv-tools"><li>React.js</li><li>Next.js</li><li>Node.js</li><li>Express.js</li><li>TypeScript</li><li>JavaScript</li><li>Redux</li><li>Tailwind CSS</li><li>Material UI</li><li>MongoDB</li><li>Vector DBs (RAG)</li><li>ElevenLabs</li><li>Zoom API</li><li>GitHub Actions</li><li>AWS (CloudFront, S3, EC2)</li><li>Nginx</li><li>Git</li><li>Postman</li><li>JIRA</li><li>web3.js / ethers.js</li><li>Docker (learning)</li><li>GraphQL (learning)</li></ul></dd></div>
-      </dl>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="sec" id="process" aria-labelledby="process-h">
+    <header class="sec-h"><span class="ln-no">04</span><h2 id="process-h">How I work, start to finish</h2><span class="file">process.log</span></header>
+    <p class="sec-p">Agile and Scrum delivery, with the checks in the pipeline rather than in a document.</p>
+    <ol class="flow">
+      <li><span class="node" aria-hidden="true"></span><h3><small>01 · Scope</small>Understand</h3><p>Work directly with technical and non-technical stakeholders to scope requirements.</p></li>
+      <li><span class="node" aria-hidden="true"></span><h3><small>02 · Design</small>Architect</h3><p>Choose the architecture, APIs and data model before writing the first feature.</p></li>
+      <li><span class="node" aria-hidden="true"></span><h3><small>03 · Build</small>Ship</h3><p>Linting, build checks and automated testing in the pipeline, with zero-downtime rollbacks.</p></li>
+      <li><span class="node" aria-hidden="true"></span><h3><small>04 · Run</small>Optimise</h3><p>Monitor performance, SEO and infrastructure cost, and keep improving after launch.</p></li>
+    </ol>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="sec" id="experience" aria-labelledby="exp-h">
+    <header class="sec-h"><span class="ln-no">05</span><h2 id="exp-h">Where I've worked</h2><span class="file">experience.log</span></header>
+    <div class="exp">
+      <ol class="log">
+        <li><span class="when">Jul 2025 – now</span><div><h3>Senior Full Stack Engineer <span>Ken Research</span></h3><p>De facto technical lead: built the "Ken Closer" AI voice agent, AI report generators (40,000+ title-only reports and ~10,000 on-demand), a zero-downtime CI/CD pipeline, and cut AWS costs by ~30–40%.</p></div></li>
+        <li><span class="when">Oct 2022 – Mar 2025</span><div><h3>Full Stack Developer <span>MAI Labs Pvt Ltd, Noida</span></h3><p>Led a micro-frontend architecture across 4 teams and 7–8 products, published two internal NPM packages, and built KYC and payment integrations.</p></div></li>
+        <li><span class="when">Mar 2021 – Sep 2022</span><div><h3>Software Engineer <span>Kellton Tech Solutions, Gurugram</span></h3><p>Built React.js and Tailwind CSS features across concurrent client projects.</p></div></li>
+        <li><span class="when">Aug 2017 – Jun 2021</span><div><h3>B.Tech, Electronics and Communication Engineering <span>Shivalik College of Engineering, Dehradun</span></h3></div></li>
+      </ol>
+      <aside class="side-card">
+        <p class="meta">Résumé</p>
+        <p class="sc-t">Sachin Sharma</p>
+        <p class="sc-s">Senior full stack engineer, building web products and AI features end to end.</p>
+        <a class="btn solid" href="Sachin_Sharma_CV.pdf" download="Sachin-Sharma-CV.pdf">Download CV</a>
+        <a class="tl" href="Sachin_Sharma_CV.pdf" target="_blank" rel="noopener">View in browser</a>
+        <p class="meta tools-h">Tools</p>
+        <ul class="chips sm"><li>React.js</li><li>Next.js</li><li>Node.js</li><li>Express.js</li><li>TypeScript</li><li>JavaScript</li><li>Redux</li><li>Tailwind CSS</li><li>Material UI</li><li>MongoDB</li><li>Vector DBs (RAG)</li><li>ElevenLabs</li><li>Zoom API</li><li>GitHub Actions</li><li>AWS (CloudFront, S3, EC2)</li><li>Nginx</li><li>Git</li><li>Postman</li><li>JIRA</li><li>web3.js / ethers.js</li><li>Docker (learning)</li><li>GraphQL (learning)</li></ul>
+      </aside>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section class="faq" aria-labelledby="faq-h">
-    <div class="wrap faq-in">
-      <div>
-        <h2 class="h2" id="faq-h"><span class="ln"><span>Things people ask</span></span></h2>
-        <div class="faq-card rv"><span class="faq-av" aria-hidden="true" data-l="S"></span><div><p>Not sure where to start? Send a few lines on what you're building and I'll get back to you with next steps.</p><a class="tl" href="mailto:sachinshoff@gmail.com">Email me</a></div></div>
-      </div>
-      <div class="acc" data-acc>
-        <div class="acc-i"><button class="acc-b" type="button" aria-expanded="false" aria-controls="faq-0" id="faq-b-0">What stack do you work with?<span class="pm" aria-hidden="true"></span></button><div class="acc-p" id="faq-0" role="region" aria-labelledby="faq-b-0"><div><p>Mainly React.js, Next.js, Node.js, Express and MongoDB, with TypeScript, Redux and Tailwind CSS. For infrastructure I use AWS (CloudFront, S3, EC2), Nginx and GitHub Actions.</p></div></div></div>
-        <div class="acc-i"><button class="acc-b" type="button" aria-expanded="false" aria-controls="faq-1" id="faq-b-1">Can you build AI features into an existing product?<span class="pm" aria-hidden="true"></span></button><div class="acc-p" id="faq-1" role="region" aria-labelledby="faq-b-1"><div><p>Yes. I've built LLM-driven report generation, RAG over vector databases and a real-time voice agent using the ElevenLabs and Zoom APIs.</p></div></div></div>
-        <div class="acc-i"><button class="acc-b" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-b-2">Can you improve our site's speed and SEO?<span class="pm" aria-hidden="true"></span></button><div class="acc-p" id="faq-2" role="region" aria-labelledby="faq-b-2"><div><p>Yes. I've fixed Core Web Vitals (INP, LCP), duplicate-canonical conflicts, crawler-access rules for AI bots, and introduced ISR for static performance.</p></div></div></div>
-        <div class="acc-i"><button class="acc-b" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-b-3">Do you have Web3 experience?<span class="pm" aria-hidden="true"></span></button><div class="acc-p" id="faq-3" role="region" aria-labelledby="faq-b-3"><div><p>Yes. At MAI Labs (Oct 2022 – Mar 2025) I built wallet widgets, smart contract deployment flows and an NFT marketplace with web3.js and ethers.js, using ERC-20, ERC-721 and ERC-1155.</p></div></div></div>
-        <div class="acc-i"><button class="acc-b" type="button" aria-expanded="false" aria-controls="faq-4" id="faq-b-4">Can you lead a team or architecture?<span class="pm" aria-hidden="true"></span></button><div class="acc-p" id="faq-4" role="region" aria-labelledby="faq-b-4"><div><p>I led a micro-frontend architecture adopted across 4 teams and 7–8 products, and currently act as the technical lead on the platform at Ken Research.</p></div></div></div>
-        <div class="acc-i"><button class="acc-b" type="button" aria-expanded="false" aria-controls="faq-5" id="faq-b-5">How do I get in touch?<span class="pm" aria-hidden="true"></span></button><div class="acc-p" id="faq-5" role="region" aria-labelledby="faq-b-5"><div><p>Email sachinshoff@gmail.com, message me on <a class="tl" href="https://wa.me/917017284451?text=Hi%20Sachin%2C%20I%20found%20your%20portfolio." target="_blank" rel="noopener">WhatsApp</a>, or connect on <a class="tl" href="https://www.linkedin.com/in/sachinsharma976/" target="_blank" rel="me noopener">LinkedIn</a>. I'll reply with next steps.</p></div></div></div>
-      </div>
+  <section class="sec" id="faq" aria-labelledby="faq-h">
+    <header class="sec-h"><span class="ln-no">06</span><h2 id="faq-h">Things people ask</h2><span class="file">faq.md</span></header>
+    <div class="faq">
+      <details open><summary>What stack do you work with?</summary><p>Mainly React.js, Next.js, Node.js, Express and MongoDB, with TypeScript, Redux and Tailwind CSS. For infrastructure I use AWS (CloudFront, S3, EC2), Nginx and GitHub Actions.</p></details>
+      <details><summary>Can you build AI features into an existing product?</summary><p>Yes. I've built LLM-driven report generation, RAG over vector databases and a real-time voice agent using the ElevenLabs and Zoom APIs.</p></details>
+      <details><summary>Can you improve our site's speed and SEO?</summary><p>Yes. I've fixed Core Web Vitals (INP, LCP), duplicate-canonical conflicts, crawler-access rules for AI bots, and introduced ISR for static performance.</p></details>
+      <details><summary>Do you have Web3 experience?</summary><p>Yes. At MAI Labs (Oct 2022 – Mar 2025) I built wallet widgets, smart contract deployment flows and an NFT marketplace with web3.js and ethers.js, using ERC-20, ERC-721 and ERC-1155.</p></details>
+      <details><summary>Can you lead a team or architecture?</summary><p>I led a micro-frontend architecture adopted across 4 teams and 7–8 products, and currently act as the technical lead on the platform at Ken Research.</p></details>
+      <details><summary>How do I get in touch?</summary><p>Email sachinshoff@gmail.com, message me on <a class="tl" href="https://wa.me/917017284451?text=Hi%20Sachin%2C%20I%20found%20your%20portfolio." target="_blank" rel="noopener">WhatsApp</a>, or connect on <a class="tl" href="https://www.linkedin.com/in/sachinsharma976/" target="_blank" rel="me noopener">LinkedIn</a>. I'll reply with next steps.</p></details>
     </div>
   </section>
 
-  <!-- CLOSING -->
-  <section class="closing" id="contact" aria-labelledby="cta-h">
-    <div class="wrap">
-      <div class="cl-t">
-        <h2 class="h2" id="cta-h"><span class="ln"><span>Have something</span></span> <span class="ln"><span>worth building?</span></span> <span class="ln"><span><em>Let's talk.</em></span></span></h2>
-        <div class="cl-alt">
-          <span class="mono">Or message me on</span>
-          <a class="pill-link" href="https://wa.me/917017284451?text=Hi%20Sachin%2C%20I%20found%20your%20portfolio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a>
-          <a class="pill-link" href="https://www.linkedin.com/in/sachinsharma976/" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
-        </div>
-        <div class="row">
-          <a class="btn acc" href="mailto:sachinshoff@gmail.com"><span>Email me</span><span class="ic"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg></span></a>
-          <span class="mono"><span class="live"></span><b style="color:#fff">Open to new opportunities</b><br>sachinshoff@gmail.com</span>
-        </div>
+  <!-- CONTACT -->
+  <section class="sec contact" id="contact" aria-labelledby="contact-h">
+    <header class="sec-h"><span class="ln-no">07</span><h2 id="contact-h">Contact</h2><span class="file">contact.sh</span></header>
+    <div class="win term cta">
+      <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-t">contact.sh</span></div>
+      <div class="term-body">
+        <p class="big-q">Have something worth building? <em>Let's talk.</em></p>
+        <p class="sec-p">Send a few lines on what you're building and I'll get back to you with next steps.</p>
+        <ul class="cmds">
+          <li><a href="mailto:sachinshoff@gmail.com"><span class="pr">$</span> mail <b>sachinshoff@gmail.com</b><i aria-hidden="true">↵</i></a></li>
+          <li><a href="https://wa.me/917017284451?text=Hi%20Sachin%2C%20I%20found%20your%20portfolio." target="_blank" rel="noopener"><span class="pr">$</span> open <b>whatsapp</b><i aria-hidden="true">↵</i></a></li>
+          <li><a href="https://www.linkedin.com/in/sachinsharma976/" target="_blank" rel="me noopener"><span class="pr">$</span> open <b>linkedin</b><i aria-hidden="true">↵</i></a></li>
+          <li><a href="https://github.com/sachinsharma976" target="_blank" rel="me noopener"><span class="pr">$</span> open <b>github</b><i aria-hidden="true">↵</i></a></li>
+        </ul>
+        <p class="out status"><span class="live"></span>Open to new opportunities · Gurgaon, Haryana, India</p>
       </div>
-      <div class="cl-i"><img src="portrait.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="" onerror="this.remove()"></div>
     </div>
   </section>
 </main>
 
-<footer class="ft" data-ft>
-  <div class="ft-in"><div class="wrap">
-    <div class="ft-grid">
-      <div class="ft-mail">
-        <span class="mono">Say hello</span>
-        <a href="mailto:sachinshoff@gmail.com" class="ft-big">sachinshoff@gmail.com<span class="ft-big-ar" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6h9M6.5 2.5 10 6l-3.5 3.5"/></svg></span></a>
-        <div class="ft-now"><p><span class="live"></span>Open to new opportunities</p><p class="mono">Gurgaon, Haryana, India</p></div>
-      </div>
-      <nav class="ft-links" aria-label="Footer">
-        <div><h4 aria-level="2">Site</h4><ul><li><a href="#works">Work</a></li><li><a href="#about">About</a></li><li><a href="#resume">Experience</a></li><li><a href="#contact">Contact</a></li></ul></div>
-        <div><h4 aria-level="2">Skills</h4><ul><li><a href="#services">Full-stack apps</a></li><li><a href="#services">AI features</a></li><li><a href="#services">Micro-frontends</a></li><li><a href="#services">Performance &amp; SEO</a></li><li><a href="#services">CI/CD</a></li></ul></div>
-        <div><h4 aria-level="2">Follow</h4><ul><li><a href="https://www.linkedin.com/in/sachinsharma976/" target="_blank" rel="me noopener">LinkedIn</a></li><li><a href="https://wa.me/917017284451?text=Hi%20Sachin%2C%20I%20found%20your%20portfolio." target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://github.com/sachinsharma976" target="_blank" rel="me noopener">GitHub</a></li></ul></div>
-      </nav>
-    </div>
-    <p class="ft-word" aria-hidden="true" data-word><span class="fwc"><span>S</span></span><span class="fwc"><span>a</span></span><span class="fwc"><span>c</span></span><span class="fwc"><span>h</span></span><span class="fwc"><span>i</span></span><span class="fwc"><span>n</span></span></p>
-    <div class="ft-bot"><span>© 2026 Sachin Sharma. Design inspired by <a class="ft-credit" href="https://ashishtewari.in/" target="_blank" rel="noopener">Ashish Tewari</a>.</span><nav aria-label="Legal"><button type="button" class="ft-top-btn" data-top>Back to top <span aria-hidden="true">↑</span></button></nav></div>
-  </div></div>
+<!-- Status bar -->
+<footer class="status" role="contentinfo">
+  <span class="st-l"><span class="live"></span>Open to new opportunities</span>
+  <span class="st-m">Gurgaon, India <span id="clock" aria-hidden="true"></span></span>
+  <span class="st-r"><span class="cp">© 2026 Sachin Sharma</span> <button type="button" data-top>Back to top ↑</button></span>
 </footer>
+
+<!-- Command palette -->
+<dialog class="pal" id="pal" aria-label="Jump to">
+  <form method="dialog" class="pal-in">
+    <input id="pal-q" type="text" placeholder="Type a command or section…" autocomplete="off" spellcheck="false" aria-label="Search commands">
+    <ul id="pal-list" role="listbox"></ul>
+    <p class="pal-h"><kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> run <kbd>Esc</kbd> close</p>
+  </form>
+</dialog>
 
 <script src="main.js" defer></script>
 </body>

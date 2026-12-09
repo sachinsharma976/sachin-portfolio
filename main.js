@@ -1,218 +1,189 @@
+// Sachin Sharma portfolio: editor-style interactions (no dependencies)
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const desktop = () => innerWidth > 900;
+const finePointer = matchMedia("(hover:hover) and (pointer:fine)").matches;
 
-/* ---------- headings: split into words so each rises in its own mask ---------- */
-$$(".ln").forEach((ln) => {
-  let d = 0;
-  const walk = (node) => {
-    [...node.childNodes].forEach((n) => {
-      if (n.nodeType === 3) {
-        const frag = document.createDocumentFragment();
-        n.textContent.split(/(\s+)/).forEach((part) => {
-          if (!part) return;
-          if (/^\s+$/.test(part)) return frag.append(" ");
-          const wm = document.createElement("span"), wd = document.createElement("span");
-          wm.className = "wm"; wd.className = "wd"; wd.style.setProperty("--d", d++);
-          wd.textContent = part; wm.append(wd); frag.append(wm);
-        });
-        n.replaceWith(frag);
-      } else if (n.nodeType === 1 && n.tagName !== "SUP") walk(n);
-    });
-  };
-  walk(ln);
-});
+/* ---------- hero: commands type themselves out ---------- */
+(function typeIntro() {
+  const term = $("[data-reveal-lines]");
+  if (!term) return;
+  const items = [...$(".term-body", term).children];
+  const show = (el) => el.classList.add("vis");
+  if (reduced) return items.forEach(show);
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  (async () => {
+    await sleep(350);
+    for (const el of items) {
+      if (el.matches("[data-type]")) {
+        const text = el.textContent;
+        el.textContent = "";
+        show(el);
+        for (const ch of text) { el.textContent += ch; await sleep(26 + Math.random() * 30); }
+        await sleep(160);
+      } else {
+        show(el);
+        await sleep(el.matches(".actions") ? 120 : 220);
+      }
+    }
+  })();
+})();
 
-/* ---------- scroll reveal ---------- */
-const io = new IntersectionObserver((es) => es.forEach((e) => {
-  if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-}), { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
-$$(".rv, .h2, .stmt, .b2").forEach((el) => io.observe(el));
-
-/* ---------- hero: fit the big name beside the panel, then animate in ---------- */
-const ahw = $("[data-ahw]"), hero = $("[data-hero]"), box = $("[data-box]"), panel = $("[data-panel]");
-const nameEl = $("[data-name]"), cut = $("[data-cut]"), tagO = $("[data-tag-o]"), tagC = $("[data-tag-c]");
-const logo = $(".ah-logo");
-
-function fitName() {
-  const left = parseFloat(getComputedStyle(logo).left);
-  const gap = parseFloat(getComputedStyle(panel).right) || 12;
-  const avail = desktop() ? hero.clientWidth - panel.offsetWidth - gap * 2 - left * 0.6 : box.clientWidth;
-  nameEl.style.fontSize = "100px";
-  const r = nameEl.getBoundingClientRect();
-  const top = desktop() ? left + 92 : 84;
-  const maxH = desktop() ? hero.clientHeight - top - 230 : 1e4;
-  const targetH = desktop() ? Math.min(hero.clientHeight * 0.5, maxH) : box.clientHeight * 0.26;
-  nameEl.style.fontSize = Math.min(100 * (avail - 2 * left) / r.width, 100 * targetH / r.height) + "px";
-  nameEl.style.left = left + "px";
-  nameEl.style.top = top + "px";
-  const n = nameEl.getBoundingClientRect(), b = box.getBoundingClientRect();
-  tagO.style.left = left + "px"; tagO.style.top = top - 17 + "px";
-  tagC.style.left = n.right - b.left - 34 + "px"; tagC.style.top = n.bottom - b.top + 9 + "px";
-}
-addEventListener("resize", fitName);
-// Reveal as soon as the display font is ready, but never wait more than 1.5s for it.
-let revealed = false;
-const reveal = () => {
-  if (revealed) return;
-  revealed = true;
-  fitName();
-  requestAnimationFrame(() => ahw.classList.add("is-in"));
-};
-Promise.race([document.fonts ? document.fonts.ready : 0, new Promise((r) => setTimeout(r, 1500))]).then(reveal);
-setTimeout(reveal, 2000);
-document.fonts?.ready.then(fitName);
-fitName();
-
-// portrait follows the cursor: drift, tilt and a counter-moving name + glow
-if (cut && !reduced) {
-  const nm = $("[data-name]"), glow = $(".ah-glow");
-  let tx = 0, ty = 0, cx = 0, cy = 0;
-  addEventListener("pointermove", (e) => {
-    tx = e.clientX / innerWidth - 0.5;
-    ty = e.clientY / innerHeight - 0.5;
-  });
+/* ---------- portrait: 3D tilt + layered parallax ---------- */
+(function tilt() {
+  const box = $("[data-tilt]");
+  if (!box || reduced || !finePointer) return;
+  const stage = $(".photo-stage", box);
+  const layers = $$("[data-depth]", box);
+  let tx = 0, ty = 0, x = 0, y = 0, on = false;
+  addEventListener("pointermove", (e) => { tx = e.clientX / innerWidth - 0.5; ty = e.clientY / innerHeight - 0.5; }, { passive: true });
   document.addEventListener("pointerleave", () => { tx = ty = 0; });
+  new IntersectionObserver(([en]) => (on = en.isIntersecting)).observe(box);
   (function loop() {
-    cx += (tx - cx) * 0.07;
-    cy += (ty - cy) * 0.07;
-    if (desktop() && cut.isConnected) {
-      cut.style.transform = `translate3d(${cx * 26}px,${cy * 10}px,0) rotate(${cx * 1.4}deg)`;
-      if (nm) nm.style.transform = `translate3d(${cx * -14}px,${cy * -6}px,0)`;
-      if (glow) glow.style.translate = `${cx * 60}px ${cy * 40}px`;
+    x += (tx - x) * 0.08; y += (ty - y) * 0.08;
+    if (on && innerWidth > 900) {
+      stage.style.transform = `rotateY(${x * 8}deg) rotateX(${y * -6}deg)`;
+      for (const l of layers) {
+        const d = +l.dataset.depth;
+        l.style.transform = `translate3d(${x * d}px,${y * d * 0.6}px,0)`;
+      }
     }
     requestAnimationFrame(loop);
   })();
-}
+})();
 
-/* ---------- custom cursor (mouse only) ---------- */
-if (matchMedia("(hover:hover) and (pointer:fine)").matches && !reduced) {
-  const dot = document.createElement("i"), ring = document.createElement("i");
-  dot.className = "cur-dot"; ring.className = "cur-ring";
-  document.body.append(ring, dot);
+/* ---------- block cursor ---------- */
+if (finePointer && !reduced) {
+  const cur = document.createElement("i");
+  cur.className = "cur";
+  document.body.append(cur);
   document.documentElement.classList.add("has-cursor");
-  let mx = -100, my = -100, rx = -100, ry = -100;
+  let mx = -50, my = -50, x = -50, y = -50, idle;
   addEventListener("pointermove", (e) => {
     mx = e.clientX; my = e.clientY;
-    dot.style.transform = `translate3d(${mx}px,${my}px,0)`;
-    ring.classList.toggle("on-link", !!e.target.closest?.("a,button,summary,[data-hover],.ix .row"));
-    ring.classList.add("show"); dot.classList.add("show");
+    cur.classList.add("show", "moving");
+    cur.classList.toggle("link", !!e.target.closest?.("a,button,summary,input,[role=tab],[role=option]"));
+    clearTimeout(idle);
+    idle = setTimeout(() => cur.classList.remove("moving"), 450);
   }, { passive: true });
-  document.addEventListener("pointerleave", () => { ring.classList.remove("show"); dot.classList.remove("show"); });
-  addEventListener("pointerdown", () => ring.classList.add("down"));
-  addEventListener("pointerup", () => ring.classList.remove("down"));
+  document.addEventListener("pointerleave", () => cur.classList.remove("show"));
+  addEventListener("pointerdown", () => cur.classList.add("down"));
+  addEventListener("pointerup", () => cur.classList.remove("down"));
   (function follow() {
-    rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
-    ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
+    x += (mx - x) * 0.28; y += (my - y) * 0.28;
+    cur.style.transform = `translate3d(${x}px,${y}px,0)`;
     requestAnimationFrame(follow);
   })();
 }
 
-/* ---------- header: appears once the hero is behind you ---------- */
-const hd = $("#hd");
-function onScroll() {
-  document.body.classList.toggle("ah-past", hero.getBoundingClientRect().bottom < 90);
-  hd.classList.toggle("solid", scrollY > 40);
-  document.body.classList.toggle("over-ft", $("[data-ft]").getBoundingClientRect().top < innerHeight * 0.5);
-  stackCards();
-}
+/* ---------- sections fade in; the active file highlights in the rail ---------- */
+const secs = $$(".sec");
+const links = new Map($$("[data-nav]").map((a) => [a.dataset.nav, a]));
+if ("IntersectionObserver" in window) {
+  const rev = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); rev.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+  secs.forEach((s) => rev.observe(s));
+} else secs.forEach((s) => s.classList.add("in"));
 
-/* ---------- full-screen menu ---------- */
-const burger = $(".burger"), mnav = $("#mnav");
-function setMenu(open) {
-  mnav.classList.toggle("open", open);
-  mnav.setAttribute("aria-hidden", !open);
-  burger.setAttribute("aria-expanded", open);
-  $("span", burger).textContent = open ? "Close" : "Menu";
-  document.body.classList.toggle("menu-open", open);
-  document.body.style.overflow = open ? "hidden" : "";
+const tracked = [$("#top"), ...secs].filter(Boolean);
+function setActive() {
+  let cur = "top";
+  for (const s of tracked) if (s.getBoundingClientRect().top < innerHeight * 0.4) cur = s.id;
+  links.forEach((a, k) => a.classList.toggle("on", k === cur));
 }
-burger.addEventListener("click", () => setMenu(!mnav.classList.contains("open")));
-$$("[data-ah-burger]").forEach((b) => b.addEventListener("click", () => burger.click()));
-mnav.addEventListener("click", (e) => e.target.closest("a") && setMenu(false));
-addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
+addEventListener("scroll", setActive, { passive: true });
+setActive();
 
-/* ---------- project cards pin and stack: the card underneath shrinks and dims ---------- */
-const cards = $$(".wkc");
-function stackCards() {
-  if (innerWidth <= 1000) { cards.forEach((c) => { $(".wkc-in", c).style.transform = ""; $(".wkc-dim", c).style.opacity = 0; }); return; }
-  cards.forEach((c, i) => {
-    const next = cards[i + 1];
-    if (!next) return;
-    const top = next.getBoundingClientRect().top;
-    const p = Math.min(1, Math.max(0, (innerHeight - top) / (innerHeight - 96)));
-    $(".wkc-in", c).style.transform = `scale(${1 - 0.07 * p})`;
-    $(".wkc-dim", c).style.opacity = 0.55 * p;
-  });
-}
-addEventListener("scroll", onScroll, { passive: true });
-addEventListener("resize", onScroll);
-onScroll();
-
-/* ---------- services index: a highlight bar and a docked panel follow the hovered row ---------- */
-const ix = $("[data-ix]");
-if (ix) {
-  const hl = $(".ix-hl", ix), rows = $$(".ix-r", ix), dock = $(".dock"), pnls = $$(".pnl", dock), count = $("[data-dock-n]");
-  let shown = false, cur = 0;
-  hl.style.transition = "opacity .35s var(--ease)";
-  const focusRow = (i) => {
-    const r = rows[i];
-    cur = i;
-    rows.forEach((x, j) => x.classList.toggle("act", j === i));
-    hl.style.transition = shown ? "transform .55s var(--ease), height .55s var(--ease), opacity .35s var(--ease)" : "opacity .35s var(--ease)";
-    hl.style.transform = `translateY(${r.offsetTop}px)`;
-    hl.style.height = r.offsetHeight + "px";
-    hl.style.opacity = 1;
-    shown = true;
-    pnls.forEach((p, j) => p.classList.toggle("on", j === i));
-    count.textContent = `${String(i + 1).padStart(2, "0")} / ${String(rows.length).padStart(2, "0")}`;
-  };
-  rows.forEach((r, i) => {
-    r.addEventListener("pointerenter", () => desktop() && focusRow(i));
-    r.addEventListener("focus", () => focusRow(i));
-  });
-  ix.addEventListener("pointerleave", () => {
-    shown = false;
-    rows.forEach((x) => x.classList.remove("act"));
-    hl.style.opacity = 0;
-  });
-  addEventListener("resize", () => shown && focusRow(cur));
-}
-
-/* ---------- FAQ accordion ---------- */
-$$("[data-acc] .acc-i").forEach((item, _, all) => {
-  const btn = $("button", item);
-  btn.addEventListener("click", () => {
-    const open = !item.classList.contains("open");
-    all.forEach((x) => { x.classList.remove("open"); $("button", x).setAttribute("aria-expanded", "false"); });
-    item.classList.toggle("open", open);
-    btn.setAttribute("aria-expanded", open);
-  });
+/* ---------- mobile file menu ---------- */
+const side = $("#side"), toggle = $(".side-toggle");
+toggle?.addEventListener("click", () => {
+  const open = side.classList.toggle("open");
+  toggle.setAttribute("aria-expanded", open);
 });
-$("[data-acc] .acc-b")?.click();
+$$("#tree a").forEach((a) => a.addEventListener("click", () => { side.classList.remove("open"); toggle?.setAttribute("aria-expanded", "false"); }));
 
-/* ---------- footer: back to top, and a big name that thickens under the cursor ---------- */
-$("[data-top]")?.addEventListener("click", () => scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }));
-const word = $("[data-word]");
-// size the footer name so it spans the content width exactly, whatever the name or screen
-function fitWord() {
-  const wrap = word.parentElement, w = wrap.clientWidth - parseFloat(getComputedStyle(wrap).paddingInline) * 2;
-  word.style.setProperty("--fw", "100px");
-  word.style.fontSize = "100px";
-  const natural = word.getBoundingClientRect().width;
-  word.style.fontSize = "";
-  word.style.setProperty("--fw", (100 * w / natural) * 0.995 + "px");
-}
-if (word) { fitWord(); addEventListener("resize", fitWord); document.fonts?.ready.then(fitWord); }
-if (word && !reduced) {
-  const letters = $$(".fwc > span", word);
-  word.addEventListener("pointermove", (e) => {
-    letters.forEach((l) => {
-      const r = l.getBoundingClientRect();
-      const dist = Math.abs(e.clientX - (r.left + r.width / 2)) / r.width;
-      l.style.fontVariationSettings = `"wght" ${Math.round(500 + 300 * Math.max(0, 1 - dist / 2.2))}`;
+/* ---------- work: tabs with arrow-key browsing ---------- */
+(function work() {
+  const tabs = $$("[role=tab]");
+  if (!tabs.length) return;
+  const select = (i, focus) => {
+    tabs.forEach((t, k) => {
+      const on = k === i;
+      t.setAttribute("aria-selected", on);
+      t.tabIndex = on ? 0 : -1;
+      $("#" + t.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) tabs[i].focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => select(i));
+    t.addEventListener("keydown", (e) => {
+      const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (d) { e.preventDefault(); select((i + d + tabs.length) % tabs.length, true); }
+      if (e.key === "Home") { e.preventDefault(); select(0, true); }
+      if (e.key === "End") { e.preventDefault(); select(tabs.length - 1, true); }
     });
   });
-  word.addEventListener("pointerleave", () => letters.forEach((l) => (l.style.fontVariationSettings = "")));
+})();
+
+/* ---------- clock (Gurgaon time) and back to top ---------- */
+const clock = $("#clock");
+if (clock) {
+  const fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" });
+  const tick = () => (clock.textContent = fmt.format(new Date()) + " IST");
+  tick(); setInterval(tick, 20000);
 }
+$("[data-top]")?.addEventListener("click", () => scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }));
+
+/* ---------- command palette (Ctrl/Cmd + K) ---------- */
+(function palette() {
+  const dlg = $("#pal"), q = $("#pal-q"), list = $("#pal-list");
+  const trigger = $("[data-open-pal]");
+  if (!dlg || !dlg.showModal) { if (trigger) trigger.hidden = true; return; }
+  const go = (id) => () => $(id).scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+  const open = (url) => () => window.open(url, "_blank", "noopener");
+  const cmds = [
+    ["Go to intro", "intro.md", go("#top")],
+    ["Go to about", "about.md", go("#about")],
+    ["Go to work", "work/", go("#work")],
+    ["Go to skills", "skills.ts", go("#skills")],
+    ["Go to process", "process.log", go("#process")],
+    ["Go to experience", "experience.log", go("#experience")],
+    ["Go to FAQ", "faq.md", go("#faq")],
+    ["Go to contact", "contact.sh", go("#contact")],
+    ["Send an email", "mail", () => (location.href = "mailto:sachinshoff@gmail.com")],
+    ["Message on WhatsApp", "open", open("https://wa.me/917017284451?text=Hi%20Sachin%2C%20I%20found%20your%20portfolio.")],
+    ["Open LinkedIn", "open", open("https://www.linkedin.com/in/sachinsharma976/")],
+    ["Open GitHub", "open", open("https://github.com/sachinsharma976")],
+    ["Download CV", "pdf", () => { const a = document.createElement("a"); a.href = "Sachin_Sharma_CV.pdf"; a.download = "Sachin-Sharma-CV.pdf"; a.click(); }],
+  ];
+  let shown = cmds, sel = 0;
+  const run = (i) => { const c = shown[i]; if (!c) return; dlg.close(); c[2](); };
+  const draw = () => {
+    list.replaceChildren(...shown.map(([t, h], i) => {
+      const li = document.createElement("li");
+      const a = document.createElement("span"), b = document.createElement("small");
+      a.textContent = t; b.textContent = h;
+      li.append(a, b);
+      li.setAttribute("role", "option");
+      li.setAttribute("aria-selected", i === sel);
+      li.addEventListener("click", () => run(i));
+      return li;
+    }));
+    list.children[sel]?.scrollIntoView({ block: "nearest" });
+  };
+  const openPal = () => { q.value = ""; shown = cmds; sel = 0; draw(); dlg.showModal(); q.focus(); };
+  q.addEventListener("input", () => {
+    const v = q.value.trim().toLowerCase();
+    shown = cmds.filter(([t, h]) => (t + " " + h).toLowerCase().includes(v)); sel = 0; draw();
+  });
+  q.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") { e.preventDefault(); sel = Math.min(sel + 1, shown.length - 1); draw(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); sel = Math.max(sel - 1, 0); draw(); }
+    else if (e.key === "Enter") { e.preventDefault(); run(sel); }
+  });
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  trigger?.addEventListener("click", openPal);
+  addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); dlg.open ? dlg.close() : openPal(); }
+  });
+})();

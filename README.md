@@ -18,8 +18,8 @@ A single-page site covering who I am, what I've built and how to reach me:
 
 Plain HTML, CSS and a little vanilla JavaScript. No framework, no build step, no dependencies.
 
-- Fonts from Google Fonts: Inter, Spline Sans Mono, Big Shoulders Display, Mona Sans, Martian Mono
-- Scroll reveals, stacking cards and menu animations done with `IntersectionObserver`, CSS transitions and `requestAnimationFrame`
+- Fonts from Google Fonts: Instrument Serif, IBM Plex Sans, JetBrains Mono
+- Typed intro, 3D portrait tilt, project tabs, block cursor and command palette done with CSS and `requestAnimationFrame`
 - Respects `prefers-reduced-motion` and works without JavaScript
 
 ## SEO
@@ -53,4 +53,4 @@ npx serve .
 
 ## Credits
 
-The visual design (layout, type and motion) is inspired by [Ashish Tewari's portfolio](https://ashishtewari.in/), credited in the site footer. The copy, project content and portrait are my own.
+The design is my own: an editor and terminal concept (file-tree navigation, a typed intro, project tabs, a command palette on Ctrl/Cmd+K) in a cream and deep green palette. The copy, project content and portrait are mine too.
