@@ -187,3 +187,81 @@ $("[data-top]")?.addEventListener("click", () => scrollTo({ top: 0, behavior: re
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); dlg.open ? dlg.close() : openPal(); }
   });
 })();
+
+/* ---------- Byte, the wandering bot ---------- */
+(function bot() {
+  const el = document.createElement("div");
+  el.className = "bot";
+  el.innerHTML = `<button class="bot-btn" type="button" aria-label="Byte the bot. Click for a fun fact about Sachin">
+    <svg viewBox="0 0 56 64" aria-hidden="true">
+      <g class="ant"><line x1="28" y1="14" x2="28" y2="4" stroke="#14452f" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="4" r="4" fill="#c8553a"/></g>
+      <rect class="leg a" x="14" y="50" width="8" height="12" rx="4" fill="#0d2e1f"/>
+      <rect class="leg b" x="34" y="50" width="8" height="12" rx="4" fill="#0d2e1f"/>
+      <rect x="4" y="12" width="48" height="42" rx="16" fill="#14452f"/>
+      <rect x="1" y="26" width="6" height="12" rx="3" fill="#1f6b47"/><rect x="49" y="26" width="6" height="12" rx="3" fill="#1f6b47"/>
+      <rect x="10" y="19" width="36" height="26" rx="10" fill="#f6f1e7"/>
+      <g class="eyes"><circle cx="21" cy="32" r="6" fill="#dbe8d6"/><circle class="pupil" cx="21" cy="32" r="3.2" fill="#14452f"/><circle cx="35" cy="32" r="6" fill="#dbe8d6"/><circle class="pupil" cx="35" cy="32" r="3.2" fill="#14452f"/>
+      <rect class="lid" x="15" y="26" width="12" height="12" rx="6" fill="#f6f1e7"/><rect class="lid" x="29" y="26" width="12" height="12" rx="6" fill="#f6f1e7"/></g>
+      <path d="M24 40q4 3 8 0" stroke="#14452f" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="13" cy="39" r="2.6" fill="#c8553a" opacity=".35"/><circle cx="43" cy="39" r="2.6" fill="#c8553a" opacity=".35"/>
+      <text class="zz" x="40" y="14">z</text>
+    </svg><span class="bubble" aria-hidden="true"></span></button>`;
+  document.body.append(el);
+  const btn = $(".bot-btn", el), bubble = $(".bubble", el), pupils = $$(".pupil", el);
+  const W = 56;
+  const minX = () => (innerWidth > 900 ? 264 : 0) + 8;
+  const maxX = () => innerWidth - W - 8;
+  let x = minX() + 40, goal = x, facing = 1, last = performance.now(), lastMove = last, cx = -1, cy = -1, talkT, wander = last + 3000;
+  const say = (t, ms = 3200) => { bubble.textContent = t; el.classList.add("talk"); clearTimeout(talkT); talkT = setTimeout(() => el.classList.remove("talk"), ms); };
+
+  const facts = [
+    "Sachin's AI report engine has written 40,000+ reports.",
+    "Fun fact: one pipeline cut AWS spend by 30–40%.",
+    "Kalp Studio runs 7–8 products on one architecture.",
+    "Sachin has published 2 internal NPM packages.",
+    "Try Ctrl K. It jumps anywhere.",
+    "Sachin ships React, Next.js, Node.js and AI.",
+    "Beep boop. I only run on CSS and good vibes.",
+  ];
+  const hello = { top: "Hi, I'm Byte. Sachin's sidekick.", about: "The short story is in about.md.", work: "Pick a file. Arrow keys work too!", skills: "Real code, real skills.", process: "Scope, design, ship, run.", experience: "Five years and counting.", faq: "Ask away. Or ask Sachin.", contact: "Say hi. He replies fast!" };
+  let fi = 0, seen = new Set();
+
+  btn.addEventListener("click", () => {
+    el.classList.remove("jump"); void el.offsetWidth; el.classList.add("jump");
+    wake(); say(facts[fi++ % facts.length], 3800);
+  });
+  const reduced2 = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const wake = () => { el.classList.remove("sleep"); lastMove = performance.now(); };
+  addEventListener("pointermove", (e) => { cx = e.clientX; cy = e.clientY; wake(); }, { passive: true });
+  addEventListener("scroll", wake, { passive: true });
+
+  // greet each section the first time it comes into view
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting && !seen.has(e.target.id) && hello[e.target.id]) { seen.add(e.target.id); say(hello[e.target.id]); }
+    }), { threshold: 0.35 });
+    [$("#top"), ...$$(".sec")].filter(Boolean).forEach((s) => io.observe(s));
+  }
+  if (reduced2) { el.style.transform = `translate3d(${x}px,0,0)`; return; }
+
+  (function loop(now) {
+    const dt = Math.min(48, now - last) / 16.7; last = now;
+    // chase the cursor if it moved recently, otherwise wander
+    if (now - lastMove < 3500 && cx > 0) goal = Math.max(minX(), Math.min(maxX(), cx - W / 2 + (cx > x ? -70 : 70)));
+    else if (now > wander) { goal = minX() + Math.random() * (maxX() - minX()); wander = now + 4000 + Math.random() * 4000; }
+    const d = goal - x, walking = Math.abs(d) > 6;
+    if (walking) { x += Math.sign(d) * Math.min(Math.abs(d), (now - lastMove < 3500 ? 3.4 : 1.7) * dt); facing = d > 0 ? 1 : -1; }
+    el.classList.toggle("walk", walking);
+    el.classList.toggle("left", facing < 0);
+    if (!walking && now - lastMove > 12000) el.classList.add("sleep");
+    // eyes follow the cursor
+    if (cx > 0 && !el.classList.contains("sleep")) {
+      const r = btn.getBoundingClientRect(), dx = cx - (r.left + r.width / 2), dy = cy - (r.top + r.height / 2), m = Math.hypot(dx, dy) || 1, k = Math.min(2.6, m / 60);
+      const px = (dx / m) * k * (facing < 0 ? -1 : 1), py = (dy / m) * k;
+      pupils.forEach((p) => p.setAttribute("transform", `translate(${px.toFixed(2)} ${py.toFixed(2)})`));
+    }
+    el.style.transform = `translate3d(${x}px,0,0)`;
+    requestAnimationFrame(loop);
+  })(last);
+})();
