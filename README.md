@@ -9,7 +9,7 @@ Personal portfolio of **Sachin Sharma**, a senior full stack engineer in Gurgaon
 A single-page site covering who I am, what I've built and how to reach me:
 
 - **Hero:** big animated name, portrait and an at-a-glance résumé panel
-- **Selected work:** AI products, Web3 platforms and shared tooling, in stacking project cards
+- **Selected work:** AI products, Web3 platforms and shared tooling, as a file list with a reading pane
 - **Skills, process and about:** what I do well, how I work, and a short bio
 - **Résumé and FAQ:** experience timeline, tools, and answers to common questions
 - **Contact:** email, WhatsApp and LinkedIn
