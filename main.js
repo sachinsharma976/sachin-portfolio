@@ -4,36 +4,23 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = matchMedia("(hover:hover) and (pointer:fine)").matches;
 
-/* ---------- hero: commands type themselves out ---------- */
-(function typeIntro() {
-  const term = $("[data-reveal-lines]");
-  if (!term) return;
-  const items = [...$(".term-body", term).children];
-  const show = (el) => el.classList.add("vis");
-  if (reduced) return items.forEach(show);
-  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-  (async () => {
-    await sleep(350);
-    for (const el of items) {
-      if (el.matches("[data-type]")) {
-        const text = el.textContent;
-        el.textContent = "";
-        show(el);
-        for (const ch of text) { el.textContent += ch; await sleep(26 + Math.random() * 30); }
-        await sleep(160);
-      } else {
-        show(el);
-        await sleep(el.matches(".actions") ? 120 : 220);
-      }
-    }
-  })();
+/* ---------- hero: the word in the jump bar changes ---------- */
+(function jumpWords() {
+  const el = $(".jw");
+  if (!el || reduced) return;
+  const words = ["work", "about", "skills", "contact"];
+  let i = 0;
+  setInterval(() => {
+    el.classList.add("out");
+    setTimeout(() => { i = (i + 1) % words.length; el.textContent = words[i]; el.classList.remove("out"); }, 260);
+  }, 2400);
 })();
 
 /* ---------- portrait: 3D tilt + layered parallax ---------- */
 (function tilt() {
   const box = $("[data-tilt]");
   if (!box || reduced || !finePointer) return;
-  const stage = $(".photo-stage", box);
+  const stage = $(".art-stage", box);
   const layers = $$("[data-depth]", box);
   let tx = 0, ty = 0, x = 0, y = 0, on = false;
   addEventListener("pointermove", (e) => { tx = e.clientX / innerWidth - 0.5; ty = e.clientY / innerHeight - 0.5; }, { passive: true });
@@ -63,6 +50,7 @@ if (finePointer && !reduced) {
     mx = e.clientX; my = e.clientY;
     cur.classList.add("show", "moving");
     cur.classList.toggle("link", !!e.target.closest?.("a,button,summary,input,[role=tab],[role=option]"));
+    cur.classList.toggle("on-dark", !!e.target.closest?.("#top,.sec.dark,.top,footer.status"));
     clearTimeout(idle);
     idle = setTimeout(() => cur.classList.remove("moving"), 450);
   }, { passive: true });
@@ -79,16 +67,13 @@ if (finePointer && !reduced) {
 /* ---------- sections fade in; the active file highlights in the rail ---------- */
 const secs = $$(".sec");
 const links = new Map($$("[data-nav]").map((a) => [a.dataset.nav, a]));
-if ("IntersectionObserver" in window) {
-  const rev = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); rev.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
-  secs.forEach((s) => rev.observe(s));
-} else secs.forEach((s) => s.classList.add("in"));
-
 const tracked = [$("#top"), ...secs].filter(Boolean);
 function setActive() {
   let cur = "top";
   for (const s of tracked) if (s.getBoundingClientRect().top < innerHeight * 0.4) cur = s.id;
+  cur = { process: "skills", faq: "experience" }[cur] || cur;
   links.forEach((a, k) => a.classList.toggle("on", k === cur));
+  $("#side").classList.toggle("solid", scrollY > 40);
 }
 addEventListener("scroll", setActive, { passive: true });
 setActive();
@@ -101,27 +86,49 @@ toggle?.addEventListener("click", () => {
 });
 $$("#tree a").forEach((a) => a.addEventListener("click", () => { side.classList.remove("open"); toggle?.setAttribute("aria-expanded", "false"); }));
 
-/* ---------- work: tabs with arrow-key browsing ---------- */
+/* ---------- work: one project at a time ---------- */
 (function work() {
-  const tabs = $$("[role=tab]");
-  if (!tabs.length) return;
-  const select = (i, focus) => {
-    tabs.forEach((t, k) => {
-      const on = k === i;
-      t.setAttribute("aria-selected", on);
-      t.tabIndex = on ? 0 : -1;
-      $("#" + t.getAttribute("aria-controls")).hidden = !on;
-    });
-    if (focus) tabs[i].focus();
-  };
+  const show = $(".show");
+  if (!show) return;
+  const tabs = $$("[role=tab]", show), panels = $$(".proj", show);
+  let at = 0;
+
+  // each thumbnail is a small copy of that project's graphic
   tabs.forEach((t, i) => {
-    t.addEventListener("click", () => select(i));
-    t.addEventListener("keydown", (e) => {
-      const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-      if (d) { e.preventDefault(); select((i + d + tabs.length) % tabs.length, true); }
-      if (e.key === "Home") { e.preventDefault(); select(0, true); }
-      if (e.key === "End") { e.preventDefault(); select(tabs.length - 1, true); }
-    });
+    const art = $(".viz svg", panels[i]).cloneNode(true);
+    art.removeAttribute("role");
+    art.removeAttribute("aria-label");
+    $(".th", t).append(art);
+  });
+
+  function go(next, dir) {
+    next = (next + panels.length) % panels.length;
+    if (next === at) return;
+    show.style.setProperty("--dir", dir || (next > at ? 1 : -1));
+    panels[at].hidden = true;
+    panels[next].hidden = false;
+    tabs.forEach((t, i) => { t.setAttribute("aria-selected", i === next); t.tabIndex = i === next ? 0 : -1; });
+    const strip = tabs[next].parentElement;
+    strip.scrollTo({ left: tabs[next].offsetLeft - strip.clientWidth / 2 + tabs[next].clientWidth / 2, behavior: "smooth" });
+    at = next;
+  }
+
+  tabs.forEach((t, i) => t.addEventListener("click", () => go(i)));
+  $$("[data-step]", show).forEach((b) => b.addEventListener("click", () => go(at + +b.dataset.step, +b.dataset.step)));
+  $(".thumbs", show).addEventListener("keydown", (e) => {
+    const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!d) return;
+    e.preventDefault();
+    go(at + d, d);
+    tabs[at].focus();
+  });
+  let sx = null;
+  const stage = $(".show-stage", show);
+  stage.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener("touchend", (e) => {
+    const d = e.changedTouches[0].clientX - sx;
+    if (sx !== null && Math.abs(d) > 50) go(at + (d < 0 ? 1 : -1), d < 0 ? 1 : -1);
+    sx = null;
   });
 })();
 
@@ -137,8 +144,8 @@ $("[data-top]")?.addEventListener("click", () => scrollTo({ top: 0, behavior: re
 /* ---------- command palette (Ctrl/Cmd + K) ---------- */
 (function palette() {
   const dlg = $("#pal"), q = $("#pal-q"), list = $("#pal-list");
-  const trigger = $("[data-open-pal]");
-  if (!dlg || !dlg.showModal) { if (trigger) trigger.hidden = true; return; }
+  const triggers = $$("[data-open-pal]");
+  if (!dlg || !dlg.showModal) return;
   const go = (id) => () => $(id).scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
   const open = (url) => () => window.open(url, "_blank", "noopener");
   const cmds = [
@@ -182,86 +189,243 @@ $("[data-top]")?.addEventListener("click", () => scrollTo({ top: 0, behavior: re
     else if (e.key === "Enter") { e.preventDefault(); run(sel); }
   });
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
-  trigger?.addEventListener("click", openPal);
+  triggers.forEach((t) => t.addEventListener("click", (e) => { e.preventDefault(); openPal(); }));
   addEventListener("keydown", (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); dlg.open ? dlg.close() : openPal(); }
   });
 })();
 
-/* ---------- Byte, the wandering bot ---------- */
+/* ---------- Chai, the wandering cat ---------- */
 (function bot() {
   const el = document.createElement("div");
   el.className = "bot";
-  el.innerHTML = `<button class="bot-btn" type="button" aria-label="Byte the bot. Click for a fun fact about Sachin">
-    <svg viewBox="0 0 56 64" aria-hidden="true">
-      <g class="ant"><line x1="28" y1="14" x2="28" y2="4" stroke="#14452f" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="4" r="4" fill="#c8553a"/></g>
-      <rect class="leg a" x="14" y="50" width="8" height="12" rx="4" fill="#0d2e1f"/>
-      <rect class="leg b" x="34" y="50" width="8" height="12" rx="4" fill="#0d2e1f"/>
-      <rect x="4" y="12" width="48" height="42" rx="16" fill="#14452f"/>
-      <rect x="1" y="26" width="6" height="12" rx="3" fill="#1f6b47"/><rect x="49" y="26" width="6" height="12" rx="3" fill="#1f6b47"/>
-      <rect x="10" y="19" width="36" height="26" rx="10" fill="#f6f1e7"/>
-      <g class="eyes"><circle cx="21" cy="32" r="6" fill="#dbe8d6"/><circle class="pupil" cx="21" cy="32" r="3.2" fill="#14452f"/><circle cx="35" cy="32" r="6" fill="#dbe8d6"/><circle class="pupil" cx="35" cy="32" r="3.2" fill="#14452f"/>
-      <rect class="lid" x="15" y="26" width="12" height="12" rx="6" fill="#f6f1e7"/><rect class="lid" x="29" y="26" width="12" height="12" rx="6" fill="#f6f1e7"/></g>
-      <path d="M24 40q4 3 8 0" stroke="#14452f" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <circle cx="13" cy="39" r="2.6" fill="#c8553a" opacity=".35"/><circle cx="43" cy="39" r="2.6" fill="#c8553a" opacity=".35"/>
-      <text class="zz" x="40" y="14">z</text>
-    </svg><span class="bubble" aria-hidden="true"></span></button>`;
+  el.innerHTML = `<button class="bot-btn" type="button" aria-label="Chai the cat. Click for a fun fact about Sachin">
+    <span class="shadow" aria-hidden="true"></span>
+    <img class="cat-img" src="chai.png" width="240" height="240" alt="" decoding="async">
+    <span class="fx" aria-hidden="true"></span><span class="zz" aria-hidden="true">z z</span>
+    <span class="bubble" aria-hidden="true"></span></button>`;
   document.body.append(el);
-  const btn = $(".bot-btn", el), bubble = $(".bubble", el), pupils = $$(".pupil", el);
-  const W = 56;
-  const minX = () => (innerWidth > 900 ? 264 : 0) + 8;
+  const btn = $(".bot-btn", el), bubble = $(".bubble", el), fx = $(".fx", el), img = $(".cat-img", el);
+  const W = el.offsetWidth || 88;
+  const minX = () => 8;
   const maxX = () => innerWidth - W - 8;
-  let x = minX() + 40, goal = x, facing = 1, last = performance.now(), lastMove = last, cx = -1, cy = -1, talkT, wander = last + 3000;
+  const clampX = (v) => Math.max(minX(), Math.min(maxX(), v));
+  let y = 0, x = minX() + 40, goal = x, facing = 1, last = performance.now(), lastMove = last, cx = -1, cy = -1, talkT, wander = last + 3000, freeUntil = 0, act = null, actT = 0, hopI = 0, hopAt = 0, perched = false;
   const say = (t, ms = 3200) => { bubble.textContent = t; el.classList.add("talk"); clearTimeout(talkT); talkT = setTimeout(() => el.classList.remove("talk"), ms); };
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const facts = [
-    "Sachin's AI report engine has written 40,000+ reports.",
+    "Sachin has published 2 internal NPM packages.",
     "Fun fact: one pipeline cut AWS spend by 30–40%.",
     "Kalp Studio runs 7–8 products on one architecture.",
-    "Sachin has published 2 internal NPM packages.",
     "Try Ctrl K. It jumps anywhere.",
     "Sachin ships React, Next.js, Node.js and AI.",
-    "Beep boop. I only run on CSS and good vibes.",
+    "He built the ElevenLabs and Zoom integrations for Ken Closer.",
+    "Meow. I run on CSS and chai.",
   ];
-  const hello = { top: "Hi, I'm Byte. Sachin's sidekick.", about: "The short story is in about.md.", work: "Pick a file. Arrow keys work too!", skills: "Real code, real skills.", process: "Scope, design, ship, run.", experience: "Five years and counting.", faq: "Ask away. Or ask Sachin.", contact: "Say hi. He replies fast!" };
-  let fi = 0, seen = new Set();
 
-  btn.addEventListener("click", () => {
-    el.classList.remove("jump"); void el.offsetWidth; el.classList.add("jump");
-    wake(); say(facts[fi++ % facts.length], 3800);
-  });
-  const reduced2 = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Each section gives Chai somewhere to be and something to do.
+  // sec: section to watch · at: element to stand on · fx: floating symbol · say: line on first visit
+  const acts = [
+    { id: "top", sec: "#top", at: ".stage-c .card.open", frac: .25, fx: "", say: "Hi, I'm Chai! Try the jump bar up there.", pose: "wave" },
+    { id: "figures", sec: ".figures", at: ".fig-line", hop: ".fig-line b", fx: "", say: "Those numbers are real. I counted.", pose: "hop" },
+    { id: "about", sec: "#about", at: "#about .about-ph", frac: .5, fx: "♪", say: "Listening to lo-fi while you read.", pose: "music" },
+    { id: "work", sec: "#work", at: ".show-stage", frac: .52, fx: "", say: "Best seat in the house. Try the arrows!", pose: "sit" },
+    { id: "skills", sec: "#skills", at: ".code.win", frac: .8, fx: "</>", say: "Compiling… 0 errors.", pose: "type" },
+    { id: "process", sec: "#process", at: "#process .build-nav", frac: .66, fx: "▶", say: "Keep scrolling. I want to see it ship.", pose: "sit" },
+    { id: "experience", sec: "#experience", at: ".side-card", frac: .5, fx: "☕", say: "Five years and a lot of chai.", pose: "sit" },
+    { id: "faq", sec: "#faq", at: "#faq details", frac: .12, fx: "?", say: "Open one. I'll wait.", pose: "think" },
+    { id: "contact", sec: "#contact", at: ".contact .win", frac: .88, fx: "✉", say: "Say hi. I'll wave back!", pose: "wave" },
+  ];
+  const seen = new Set();
+  const sec = (a) => document.querySelector(a.sec);
+  const visibleAct = () => {
+    for (const a of acts) {
+      const s = sec(a); if (!s) continue;
+      const r = s.getBoundingClientRect();
+      if (r.top < innerHeight * 0.62 && r.bottom > innerHeight * 0.38) return a;
+    }
+    return null;
+  };
 
   const wake = () => { el.classList.remove("sleep"); lastMove = performance.now(); };
+  btn.addEventListener("click", () => {
+    el.classList.remove("hopping"); void el.offsetWidth; el.classList.add("hopping");
+    wake(); say(facts[hopFact++ % facts.length], 3800);
+  });
+  let hopFact = 0;
+  btn.addEventListener("dblclick", () => {
+    el.classList.remove("spin"); void el.offsetWidth; el.classList.add("spin");
+    say("Ta-da!", 2200);
+  });
+  btn.addEventListener("animationend", (e) => { if (e.animationName === "trick") el.classList.remove("spin"); });
+  addEventListener("pointerdown", (e) => {
+    if (btn.contains(e.target) || e.target.closest?.("a,button,summary,input,[role=tab],dialog")) return;
+    goal = clampX(e.clientX - W / 2);
+    freeUntil = performance.now() + 5000; lastMove = performance.now(); wake();
+    el.classList.remove("hopping"); void el.offsetWidth; el.classList.add("hopping");
+  });
   addEventListener("pointermove", (e) => { cx = e.clientX; cy = e.clientY; wake(); }, { passive: true });
   addEventListener("scroll", wake, { passive: true });
-
-  // greet each section the first time it comes into view
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver((es) => es.forEach((e) => {
-      if (e.isIntersecting && !seen.has(e.target.id) && hello[e.target.id]) { seen.add(e.target.id); say(hello[e.target.id]); }
-    }), { threshold: 0.35 });
-    [$("#top"), ...$$(".sec")].filter(Boolean).forEach((s) => io.observe(s));
-  }
-  if (reduced2) { el.style.transform = `translate3d(${x}px,0,0)`; return; }
+  if (reduced) { el.style.transform = `translate3d(${x}px,0,0)`; return; }
 
   (function loop(now) {
     const dt = Math.min(48, now - last) / 16.7; last = now;
-    // chase the cursor if it moved recently, otherwise wander
-    if (now - lastMove < 3500 && cx > 0) goal = Math.max(minX(), Math.min(maxX(), cx - W / 2 + (cx > x ? -70 : 70)));
-    else if (now > wander) { goal = minX() + Math.random() * (maxX() - minX()); wander = now + 4000 + Math.random() * 4000; }
+    const desk = innerWidth > 900;
+    const free = now < freeUntil;
+    const a = visibleAct();
+    if (a !== act) { act = a; hopI = 0; hopAt = now + 1200; el.dataset.pose = a ? a.pose : ""; fx.textContent = a ? a.fx : ""; }
+    let ty = 0, perch = null;
+    if (a && desk && !free) {
+      const t = $(a.at);
+      if (t) {
+        const r = t.getBoundingClientRect();
+        if (r.top > 96 && r.top < innerHeight - 110 && r.width > 60) {
+          perch = r;
+          if (a.hop) {
+            const bs = $$(a.hop);
+            if (now > hopAt && bs.length) { hopI = (hopI + 1) % bs.length; hopAt = now + 2200; el.classList.remove("hopping"); void el.offsetWidth; el.classList.add("hopping"); }
+            const br = (bs[hopI] || t).getBoundingClientRect();
+            goal = clampX(br.left + br.width / 2 - W / 2);
+          } else if (a.ride) {
+            const p = Math.max(0.04, Math.min(0.96, (innerHeight * 0.55 - r.top) / (r.height + innerHeight * 0.3)));
+            goal = clampX(r.left + p * r.width - W / 2);
+          } else goal = clampX(r.left + (a.frac ?? .5) * r.width - W / 2);
+          ty = r.top - (innerHeight - 34);
+        }
+      }
+    }
+    if (!perch) {
+      if (now - lastMove < 3500 && cx > 0) goal = clampX(cx - W / 2 + (cx > x ? -70 : 70));
+      else if (now > wander) { goal = minX() + Math.random() * (maxX() - minX()); wander = now + 4000 + Math.random() * 4000; }
+    }
     const d = goal - x, walking = Math.abs(d) > 6;
-    if (walking) { x += Math.sign(d) * Math.min(Math.abs(d), (now - lastMove < 3500 ? 3.4 : 1.7) * dt); facing = d > 0 ? 1 : -1; }
+    if (walking) { x += Math.sign(d) * Math.min(Math.abs(d), (now - lastMove < 3500 && !perch ? (Math.abs(d) > 380 ? 6.2 : 3.4) : (perch ? 3.2 : 1.7)) * dt); facing = d > 0 ? 1 : -1; }
+    y += (ty - y) * 0.12;
+    const settled = !!perch && !walking && Math.abs(ty - y) < 3;
+    if (settled && !perched && a && !seen.has(a.id)) { seen.add(a.id); say(a.say, 4200); }
+    perched = settled;
+    el.classList.toggle("sit", settled);
     el.classList.toggle("walk", walking);
     el.classList.toggle("left", facing < 0);
+    el.classList.toggle("fxon", settled && !!(a && a.fx) && !el.classList.contains("sleep"));
     if (!walking && now - lastMove > 12000) el.classList.add("sleep");
-    // eyes follow the cursor
+    // lean the head toward the cursor
     if (cx > 0 && !el.classList.contains("sleep")) {
-      const r = btn.getBoundingClientRect(), dx = cx - (r.left + r.width / 2), dy = cy - (r.top + r.height / 2), m = Math.hypot(dx, dy) || 1, k = Math.min(2.6, m / 60);
-      const px = (dx / m) * k * (facing < 0 ? -1 : 1), py = (dy / m) * k;
-      pupils.forEach((p) => p.setAttribute("transform", `translate(${px.toFixed(2)} ${py.toFixed(2)})`));
+      const r = btn.getBoundingClientRect(), dx = cx - (r.left + r.width / 2);
+      img.style.setProperty("--lean", Math.max(-7, Math.min(7, dx / 70)).toFixed(1) + "deg");
     }
-    el.style.transform = `translate3d(${x}px,0,0)`;
+    const cyb = innerHeight - 34 + y - W / 2;
+    el.classList.toggle("ondark", $$("#top,.sec.dark").some((s) => { const r = s.getBoundingClientRect(); return r.top < cyb && r.bottom > cyb; }));
+    el.style.transform = `translate3d(${x}px,${y}px,0)`;
     requestAnimationFrame(loop);
   })(last);
+})();
+
+/* ---------- process: one product gets built as you scroll ---------- */
+(function flow() {
+  const sec = $("#process"), box = $(".build", sec || document);
+  if (!sec || !box) return;
+  const pin = $(".build-pin", box), steps = $$(".step", box), btns = $$("[data-go]", box);
+  const items = steps.map((s) => $$("[data-at]", s));
+  // pin only where the whole stage fits on screen; elsewhere the four steps simply stack
+  const room = matchMedia("(min-width: 901px) and (min-height: 680px) and (prefers-reduced-motion: no-preference)");
+  const range = () => box.offsetHeight - pin.offsetHeight;
+  const update = () => {
+    if (!room.matches) return;
+    const p = Math.max(0, Math.min(0.9999, (parseFloat(getComputedStyle(pin).top) - box.getBoundingClientRect().top) / range()));
+    const i = Math.floor(p * steps.length), t = p * steps.length - i;
+    steps.forEach((s, n) => s.classList.toggle("on", n === i));
+    btns.forEach((b, n) => {
+      b.classList.toggle("on", n === i);
+      b.style.setProperty("--f", n < i ? 1 : n > i ? 0 : t.toFixed(3));
+    });
+    // everything finishes a little before the stage changes, so it can be read
+    items[i].forEach((el) => el.classList.toggle("in", t * 1.25 >= +el.dataset.at));
+  };
+  const mode = () => { sec.classList.toggle("scrub", room.matches); update(); };
+  btns.forEach((b) => b.addEventListener("click", () => {
+    const top = box.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(pin).top);
+    scrollTo({ top: top + ((+b.dataset.go + 0.82) / steps.length) * range(), behavior: "smooth" });
+  }));
+  room.addEventListener("change", mode);
+  addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
+  mode();
+})();
+
+/* ---------- hero: the portrait rises a little slower than the page ---------- */
+(function heroParallax() {
+  const stage = $(".art-stage");
+  if (!stage || reduced || !finePointer) return;
+  addEventListener("scroll", () => {
+    const y = Math.min(scrollY, innerHeight);
+    stage.parentElement.style.translate = `0 ${y * 0.12}px`;
+  }, { passive: true });
+})();
+
+/* ---------- hero name: each letter gets heavier near the cursor ---------- */
+(function nameWeight() {
+  const el = $("[data-name]");
+  if (!el) return;
+  const text = el.textContent;
+  el.textContent = "";
+  const letters = [...text].map((ch) => {
+    const s = document.createElement("span");
+    if (ch === " ") { s.className = "sp"; } else { s.className = "l"; s.textContent = ch; }
+    el.append(s);
+    return s;
+  });
+  if (reduced || !finePointer) return;
+  const hero = $("#top");
+  hero.addEventListener("pointermove", (e) => {
+    for (const s of letters) {
+      if (s.className !== "l") continue;
+      const r = s.getBoundingClientRect();
+      const d = Math.hypot(e.clientX - (r.left + r.width / 2), (e.clientY - (r.top + r.height / 2)) * 0.6);
+      s.style.setProperty("--w", Math.round(800 - Math.min(d, 420) / 420 * 380));
+    }
+  }, { passive: true });
+  hero.addEventListener("pointerleave", () => letters.forEach((s) => s.style.removeProperty("--w")));
+})();
+
+/* ---------- highlights count up once when they scroll into view ---------- */
+(function countUp() {
+  const nums = $$("[data-count]");
+  if (!nums.length) return;
+  const render = (el, p) => {
+    el.textContent = el.dataset.count.replace(/\d[\d,]*/g, (m) => {
+      const v = Math.round(parseInt(m.replace(/,/g, ""), 10) * p);
+      return m.includes(",") ? v.toLocaleString("en-US") : String(v);
+    });
+  };
+  if (reduced || !("IntersectionObserver" in window)) return;
+  nums.forEach((n) => render(n, 0));
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    const t0 = performance.now();
+    (function tick(now) {
+      const p = Math.min(1, (now - t0) / 1400);
+      render(e.target, 1 - Math.pow(1 - p, 3));
+      if (p < 1) requestAnimationFrame(tick);
+    })(t0);
+  }), { threshold: 0.8 });
+  nums.forEach((n) => io.observe(n));
+})();
+
+/* ---------- about: the portrait stays put while the story scrolls past ---------- */
+(function aboutStory() {
+  const beats = $$(".beat"), fig = $(".story .about-ph"), tag = $(".st-tag");
+  if (!beats.length || !fig || !("IntersectionObserver" in window)) return;
+  const show = (i) => {
+    beats.forEach((b, n) => b.classList.toggle("on", n === i));
+    fig.dataset.beat = i;
+    tag.textContent = beats[i].dataset.tag;
+  };
+  document.documentElement.classList.add("story-js");
+  // a thin band across the middle of the screen decides which beat is being read
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) show(beats.indexOf(e.target)); }), { rootMargin: "-48% 0px -48% 0px" });
+  beats.forEach((b) => io.observe(b));
+  show(0);
 })();
